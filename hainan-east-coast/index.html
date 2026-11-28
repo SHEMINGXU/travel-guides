@@ -33,6 +33,9 @@ h2.sec .tag{font-size:12px;background:var(--main);color:#fff;padding:2px 8px;bor
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
 .badge{font-size:12px;padding:2px 8px;border-radius:8px;font-weight:600;white-space:nowrap}
 .badge.D{background:#EAF3F8;color:var(--main);border:1px solid #CFE3EC}
+.badge.A{background:#087DA7;color:#fff;border:1px solid #087DA7}
+.badge.B{background:#FFF7ED;color:#B25E1B;border:1px solid #F0C08F}
+.timechip{margin-left:auto;font-size:12.5px;color:#0B5E7D;background:#EAF3F8;border:1px solid #CFE3EC;padding:2px 10px;border-radius:999px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
 th{background:#E4F1F7;color:var(--deep);text-align:left;padding:7px 9px;border:1px solid var(--line);font-weight:600}
 td{padding:7px 9px;border:1px solid var(--line);vertical-align:top}
@@ -305,7 +308,7 @@ details.spots .dwrap{padding:12px 0 0}
 
 <span class="sec-tag">ITINERARY</span>
 <h2 class="sec" id="how">各点怎么玩</h2>
-<p class="sec-desc">每站含导航关键词、步骤／做什么／参考时长、避坑；票价与开放时间标了核验日期，行前一周和出发前一天各再核一次。按天分组，点开看当天的点。</p>
+<p class="sec-desc">每站顶部标了档位和当天的落地时间——<b style="color:#087DA7">A</b> 档主线必去，<b style="color:#B25E1B">B</b> 档只在时间触发时才进（写明了触发点和可砍掉的部分）；右侧胶囊是这一站实际能给多久。卡片内再拆步骤／做什么／参考时长。</p>
 <div class="tlbar">
   <button type="button" onclick="tlAll(true)">全部展开</button>
   <button type="button" onclick="tlAll(false)">全部收起</button>
@@ -314,7 +317,7 @@ details.spots .dwrap{padding:12px 0 0}
 <summary class="gh"><span class="gnum">D1</span><span class="gcol"><b>11/29 周日 · 5 个点</b><span class="gprev">骑楼老街 · 云洞图书馆 · 铜鼓岭 · 昌辉鸡饭店 · 博鳌</span></span><span class="gtg"></span></summary>
 <div class="dwrap">
 <div class="spot">
-<div class="spot-head"><span class="badge D">D1</span><h3>骑楼老街</h3></div>
+<div class="spot-head"><span class="badge A">A1</span><h3>骑楼老街</h3><span class="timechip">11:10–12:00 · 约 50 分钟（压缩版主线）</span></div>
 <p class="lead">不是一条街，是「钟楼—中山路—博爱北路—水巷口—得胜沙」围起来的三公里闭环。本地向导的标准走法是顺时针一圈、不走回头路，约 2 小时；我们只有 70 分钟，走压缩版。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「骑楼老街第 1 停车场」（地下、凉快）；满了按 4→3→1→2 顺序找，第 4 场在新华北路、过马路就是钟楼<button class="navbtn" data-nav="骑楼老街">一键导航</button></div>
@@ -369,7 +372,7 @@ details.spots .dwrap{padding:12px 0 0}
 <p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7602615342363364608" target="_blank" rel="noopener">抖音·两小时吃不绕路线（6.8k 赞）</a> · <a href="https://www.iesdouyin.com/share/video/7639307305854536998" target="_blank" rel="noopener">抖音·citywalk 八站全路线</a> · <a href="https://www.iesdouyin.com/share/video/7597373837969214760" target="_blank" rel="noopener">抖音·三公里闭环＋停车顺序</a></p>
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D1</span><h3>云洞图书馆</h3></div>
+<div class="spot-head"><span class="badge A">A2</span><h3>云洞图书馆</h3><span class="timechip">13:00–13:25 · 约 25 分钟（馆外＋栈道）</span></div>
 <p class="lead">海边白色曲线建筑，免费开放；真正好用的是馆外——海边栈道正对世纪大桥，是海口最容易出片的一个机位。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「世纪公园 2 号停车场」（5 元／天）：出口对面就是云洞，步行约 500m 到海边栈道和世纪大桥<button class="navbtn" data-nav="云洞图书馆">一键导航</button></div>
@@ -380,7 +383,7 @@ details.spots .dwrap{padding:12px 0 0}
 
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D1</span><h3>铜鼓岭</h3></div>
+<div class="spot-head"><span class="badge A">A3</span><h3>铜鼓岭</h3><span class="timechip">15:35–16:40 · 约 65 分钟（含换乘上下山）</span></div>
 <p class="lead">文昌最有分量的一站：山顶能一次看完月亮湾整条弧线，天气好还能看到航天发射场。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「铜鼓岭景区游客中心」；山上有停车场，缆车／观光车另买<button class="navbtn" data-nav="铜鼓岭">一键导航</button></div>
@@ -391,7 +394,7 @@ details.spots .dwrap{padding:12px 0 0}
 <p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7604078183034766498" target="_blank" rel="noopener">抖音·铜鼓岭一日游（伏波古道实拍）</a> · <a href="https://www.iesdouyin.com/share/video/7481516474096520484" target="_blank" rel="noopener">抖音·游客中心停车与换乘</a></p>
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D1</span><h3>昌辉鸡饭店</h3></div>
+<div class="spot-head"><span class="badge A">A4</span><h3>昌辉鸡饭店</h3><span class="timechip">17:13–18:20 · 约 65 分钟（含等菜）</span></div>
 <p class="lead">文昌文城 35 年老店，本地人一大家子来吃的馆子。白切文昌鸡是唯一主角，咸鱼茄子煲被本地食客推成必点；环境普通、上菜快。</p>
 <details open><summary>导航 / 吃什么 / 避坑</summary>
 <div class="navline"><b>导航：</b>「昌辉鸡饭店」（文建六横路，银字度假酒店对面）；门口路边停车<button class="navbtn" data-nav="昌辉鸡饭店">一键导航</button></div>
@@ -402,7 +405,7 @@ details.spots .dwrap{padding:12px 0 0}
 <p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7636081569765223801" target="_blank" rel="noopener">抖音·文昌必吃老店（首推咸鱼茄子煲）</a> · <a href="https://www.iesdouyin.com/share/video/7630148549120576458" target="_blank" rel="noopener">抖音·昌辉点菜实拍</a></p>
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D1</span><h3>博鳌</h3></div>
+<div class="spot-head"><span class="badge A">A5</span><h3>博鳌</h3><span class="timechip">19:15–23:15 · 夜间段约 3.5 小时（可分段走）</span></div>
 <p class="lead">住伽澜这一晚的三件事：海的故事街散步、酒吧街坐一会儿、东山街吃炭烤海鲜。都在步行 10 分钟内。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「伽澜海景酒店」鳌庄路 1 号，楼下免费停车；海的故事街步行 7–10 分钟<button class="navbtn" data-nav="博鳌">一键导航</button></div>
@@ -415,10 +418,10 @@ details.spots .dwrap{padding:12px 0 0}
 </details>
 
 <details class="daytl spots" id="spotday2">
-<summary class="gh"><span class="gnum">D2</span><span class="gcol"><b>11/30 周一 · 7 个点</b><span class="gprev">潭门渔港 · 山钦湾燕子洞 · 亚龙湾 · 鹿回头 · 石梅湾·日月湾 · 太阳湾·帆船港 · 亿恒夜市</span></span><span class="gtg"></span></summary>
+<summary class="gh"><span class="gnum">D2</span><span class="gcol"><b>11/30 周一 · 7 个点</b><span class="gprev">潭门渔港 · 山钦湾燕子洞 · 石梅湾·日月湾 · 亚龙湾 · 太阳湾·帆船港 · 鹿回头 · 亿恒夜市</span></span><span class="gtg"></span></summary>
 <div class="dwrap">
 <div class="spot">
-<div class="spot-head"><span class="badge D">D2</span><h3>潭门渔港</h3></div>
+<div class="spot-head"><span class="badge A">A1</span><h3>潭门渔港</h3><span class="timechip">08:25–09:25 · 约 60 分钟（早茶在里头）</span></div>
 <p class="lead">南海渔港，早市最热闹：船靠岸卸货、岸边直接开煮。这顿当早茶，比酒店自助有本地味。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「潭门中心渔港」；港区边上有停车位<button class="navbtn" data-nav="潭门渔港">一键导航</button></div>
@@ -429,7 +432,7 @@ details.spots .dwrap{padding:12px 0 0}
 
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D2</span><h3>山钦湾燕子洞</h3></div>
+<div class="spot-head"><span class="badge A">A2</span><h3>山钦湾燕子洞</h3><span class="timechip">10:00–10:30 · 约 30 分钟（含陡坡往返）</span></div>
 <p class="lead">火山岩海岸上的海蚀洞，免费、没商业；车下不到海滩，得停在正门岭大桥桥头，再走进去。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「山钦湾燕子洞」或「正门岭大桥」；车停桥头路边，免费，私家车不能下海滩<button class="navbtn" data-nav="山钦湾燕子洞">一键导航</button></div>
@@ -440,29 +443,7 @@ details.spots .dwrap{padding:12px 0 0}
 <p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7707440681652308579" target="_blank" rel="noopener">抖音·燕子洞步行下海全流程</a> · <a href="https://www.iesdouyin.com/share/video/7669405507753915883" target="_blank" rel="noopener">抖音·沙滩车 30 元往返懒人版</a></p>
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D2</span><h3>亚龙湾</h3></div>
-<p class="lead">全程沙质最好、最适合下水的一片。沙滩约 2 公里长，找对停车和入口、再选对方向，20 分钟就能站到树荫下的好位置。</p>
-<details open><summary>导航 / 分步玩法 / 避坑</summary>
-<div class="navline"><b>导航：</b>「百花谷停车场」（地下，5–6 元／时，新能源可充电）；出口正对面就是公共入海通道<button class="navbtn" data-nav="亚龙湾">一键导航</button></div>
-
-<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>停百花谷停车场（地下、离海 500–600m，5–6 元／时），从出口走到马路对面就是公共入海通道</td><td>10min</td></tr><tr><td>2</td><td>沿通道往里走，看见海底捞继续往前；下台阶后往右，是一大片大叶榄仁树树荫，最凉、最适合放包</td><td>10min</td></tr><tr><td>3</td><td>下水 40–50 分钟，只在浮球泳区内，四人轮流看包</td><td>50min</td></tr><tr><td>4</td><td>通道口冲淋换衣，把沙子清干净再上车</td><td>30min</td></tr></table>
-<img class="spot-img" src="assets/images/yalongwan.jpg" alt="亚龙湾" loading="lazy"><p class="imgcap">亚龙湾：全程沙质最好、最适合下水的一片</p>
-<div class="notes"><div class="note"><b>时段：</b>公共海滩可下海 8:00–18:00，18:00 后只建议岸上走；我们 14:05 到正好在时段内</div><div class="note"><b>方向：</b>下台阶后一定往右走树荫，往左走是空沙滩、晒且没遮挡；沙滩两头都是酒店段，别往远处走</div><div class="note"><b>省钱：</b>也可停「凯莱仙人掌度假酒店」东北门外那片免费场，走 300–400m 台阶下去，台阶陡、拎东西不方便</div><div class="note orange"><b>避坑：</b>别把贵重物品留在沙滩上；下午紫外线最强，防晒要补；自带沙滩垫比租伞省</div><div class="note"><b>价格：</b>4 元／时、35 元／天封顶说的是亚龙湾景区停车场，不是百花谷和上面那处免费场</div></div>
-<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7706858340027171961" target="_blank" rel="noopener">抖音·百花谷停车＋公共入海通道实拍</a> · <a href="https://www.iesdouyin.com/share/video/7204801496284712203" target="_blank" rel="noopener">抖音·仙人掌酒店旁免费停车玩水</a></p>
-</details></div>
-<div class="spot">
-<div class="spot-head"><span class="badge D">D2</span><h3>鹿回头</h3></div>
-<p class="lead">免费 4A 景区，公众号实名预约就能进。观光车送到半山，再走约 800 米环形步道才到北亭观景台——正对三亚湾和凤凰岛，日落和亮灯后的蓝调时刻最好看。</p>
-<details open><summary>导航 / 分步玩法 / 避坑</summary>
-<div class="navline"><b>导航：</b>「鹿回头风景区」；园区停车位淡季常免费，门口买观光车往返 28 元／人<button class="navbtn" data-nav="鹿回头">一键导航</button></div>
-
-<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>公众号实名预约（免费，不买门票），到门口刷身份证进</td><td>出发前</td></tr><tr><td>2</td><td>门口买观光车往返 28（单程 14）；走上去要 30 分钟以上且一路陡坡，别省这钱</td><td>10min</td></tr><tr><td>3</td><td>车停半山，再沿步道走约 800m 到北亭观景台（凤凰岛正对）；鳳其凰在观光车终点，先看要不要排队</td><td>15min</td></tr><tr><td>4</td><td>17:50 前站定观景台：日落到 18:00 前这十几分钟人会突然涌上来，好机位提前占</td><td>20min</td></tr><tr><td>5</td><td>日落后 5–10 分钟拍城市亮灯（蓝调），然后立刻去排队坐车下山</td><td>15min</td></tr></table>
-<img class="spot-img" src="assets/images/luhuitou.jpg" alt="鹿回头" loading="lazy"><p class="imgcap">鹿回头山顶俯瞰三亚湾与凤凰岛</p>
-<div class="notes"><div class="note"><b>机位：</b>北亭观景台正面拍凤凰岛＋三亚湾；鹿回头雕塑侧面剪影；半山步道回看台人最少</div><div class="note orange"><b>避坑：</b>景区免费，门口「低价套票／带路免排队／VIP 抄近道」都是智商税；山上猴子会挠人，别喂别靠近</div><div class="note"><b>时间：</b>我们 D2 只给 40 分钟，鳳其凰只能快速喝一杯或打包；想坐庭院慢慢喝，就得把帆船港那站砍掉</div><div class="note"><b>体力：</b>下观光车后还有 800m 步道，穿好走的鞋；山顶风大带薄外套，蚊虫多带驱蚊</div></div>
-<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7471139784036076857" target="_blank" rel="noopener">抖音·17:00 上山等日落实拍</a> · <a href="https://www.iesdouyin.com/share/video/7700434467676014201" target="_blank" rel="noopener">抖音·免费预约＋观光车 28 全攻略</a></p>
-</details></div>
-<div class="spot">
-<div class="spot-head"><span class="badge D">D2</span><h3>石梅湾·日月湾</h3></div>
+<div class="spot-head"><span class="badge A">A3</span><h3>石梅湾·日月湾</h3><span class="timechip">11:30–13:25 · 约 1 小时 55 分（饭 60＋长滩 15＋日月湾 20）</span></div>
 <p class="lead">D2 中午路过式的两片海：石梅湾看青皮林和长滩，日月湾看冲浪的人顺便吃午饭。这一档不下水、不冲浪，时间不够。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「石梅湾」或「日月湾」；湾内停车按次，周末日月湾容易堵<button class="navbtn" data-nav="石梅湾·日月湾">一键导航</button></div>
@@ -473,18 +454,40 @@ details.spots .dwrap{padding:12px 0 0}
 
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D2</span><h3>太阳湾·帆船港</h3></div>
-<p class="lead">D2 下午路上两站：一段号称三亚最美的沿海公路，一个免费的游艇码头。加起来不到 1 小时，性价比很高。</p>
+<div class="spot-head"><span class="badge A">A4</span><h3>亚龙湾</h3><span class="timechip">14:43–15:35 · 只剩 52 分钟（下水为主）</span></div>
+<p class="lead">全程沙质最好、最适合下水的一片。沙滩约 2 公里长，找对停车和入口、再选对方向，20 分钟就能站到树荫下的好位置。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「百花谷停车场」（地下，5–6 元／时，新能源可充电）；出口正对面就是公共入海通道<button class="navbtn" data-nav="亚龙湾">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>停百花谷停车场（地下、离海 500–600m，5–6 元／时），从出口走到马路对面就是公共入海通道</td><td>10min</td></tr><tr><td>2</td><td>沿通道往里走，看见海底捞继续往前；下台阶后往右，是一大片大叶榄仁树树荫，最凉、最适合放包</td><td>10min</td></tr><tr><td>3</td><td>下水 40–50 分钟，只在浮球泳区内，四人轮流看包</td><td>50min</td></tr><tr><td>4</td><td>通道口冲淋换衣，把沙子清干净再上车</td><td>30min</td></tr></table>
+<img class="spot-img" src="assets/images/yalongwan.jpg" alt="亚龙湾" loading="lazy"><p class="imgcap">亚龙湾：全程沙质最好、最适合下水的一片</p>
+<div class="notes"><div class="note"><b>时段：</b>公共海滩可下海 8:00–18:00，18:00 后只建议岸上走；我们 14:05 到正好在时段内</div><div class="note"><b>方向：</b>下台阶后一定往右走树荫，往左走是空沙滩、晒且没遮挡；沙滩两头都是酒店段，别往远处走</div><div class="note"><b>省钱：</b>也可停「凯莱仙人掌度假酒店」东北门外那片免费场，走 300–400m 台阶下去，台阶陡、拎东西不方便</div><div class="note orange"><b>避坑：</b>别把贵重物品留在沙滩上；下午紫外线最强，防晒要补；自带沙滩垫比租伞省</div><div class="note"><b>价格：</b>4 元／时、35 元／天封顶说的是亚龙湾景区停车场，不是百花谷和上面那处免费场</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7706858340027171961" target="_blank" rel="noopener">抖音·百花谷停车＋公共入海通道实拍</a> · <a href="https://www.iesdouyin.com/share/video/7204801496284712203" target="_blank" rel="noopener">抖音·仙人掌酒店旁免费停车玩水</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge B">B1</span><h3>太阳湾·帆船港</h3><span class="timechip">15:52–17:17 · 约 75 分钟（赶日落可砍帆船港 18 分）</span></div>
+<p class="lead">D2 下午路上两站（B 档：按时间触发，砍掉也不影响主线）：一段号称三亚最美的沿海公路，一个免费的游艇码头。加起来不到 1 小时，性价比很高。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「太阳湾柏悦酒店」（别开进酒店）；公路尽头右侧停车场 5 元／时<button class="navbtn" data-nav="太阳湾·帆船港">一键导航</button></div>
 
 <table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>15:35 走太阳湾路：单行盘山，一路都是海景，副驾把手机准备好录像</td><td>17min</td></tr><tr><td>2</td><td>15:52 车停公路尽头右侧停车场（5 元／时）；左侧就是下海通道，走 3–4 分钟到沙滩，也有 1 元摆渡车</td><td>35min</td></tr><tr><td>3</td><td>沙滩分两段：左边礁石区是打卡点（注意脚下），右边通向酒店；酒店内部不让进，在边上拍就行</td><td>—</td></tr><tr><td>4</td><td>返程到公路最顶端的观景台拍全景，视野最开阔；然后 16:30 出发去帆船港</td><td>—</td></tr><tr><td>5</td><td>16:59 半山半岛帆船港：游艇码头免费拍照，赶时间可以跳过</td><td>18min</td></tr></table>
 
-<div class="notes"><div class="note"><b>机位：</b>公路最顶端观景台＝全景最佳位；返程单行下山，别错过右侧机位</div><div class="note orange"><b>避坑：</b>浪大不下水，礁石区湿滑；酒店保安会拦，别硬闯大堂</div><div class="note"><b>省钱：</b>停车场 5 元／时；帆船港本身免费，只有游艇出海要钱</div></div>
+<div class="notes"><div class="note"><b>触发条件：</b>亚龙湾 15:35 能准点收车才走这一站；晚了或有人不想下水，整站砍掉，直接去鹿回头占日落机位——日落 18:00 不等人</div><div class="note"><b>机位：</b>公路最顶端观景台＝全景最佳位；返程单行下山，别错过右侧机位</div><div class="note orange"><b>避坑：</b>浪大不下水，礁石区湿滑；酒店保安会拦，别硬闯大堂</div><div class="note"><b>省钱：</b>停车场 5 元／时；帆船港本身免费，只有游艇出海要钱</div></div>
 
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D2</span><h3>亿恒夜市</h3></div>
+<div class="spot-head"><span class="badge A">A5</span><h3>鹿回头</h3><span class="timechip">17:25–18:05 · 约 40 分钟（含观光车往返）</span></div>
+<p class="lead">免费 4A 景区，公众号实名预约就能进。观光车送到半山，再走约 800 米环形步道才到北亭观景台——正对三亚湾和凤凰岛，日落和亮灯后的蓝调时刻最好看。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「鹿回头风景区」；园区停车位淡季常免费，门口买观光车往返 28 元／人<button class="navbtn" data-nav="鹿回头">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>公众号实名预约（免费，不买门票），到门口刷身份证进</td><td>出发前</td></tr><tr><td>2</td><td>门口买观光车往返 28（单程 14）；走上去要 30 分钟以上且一路陡坡，别省这钱</td><td>10min</td></tr><tr><td>3</td><td>车停半山，再沿步道走约 800m 到北亭观景台（凤凰岛正对）；鳳其凰在观光车终点，先看要不要排队</td><td>15min</td></tr><tr><td>4</td><td>17:50 前站定观景台：日落到 18:00 前这十几分钟人会突然涌上来，好机位提前占</td><td>20min</td></tr><tr><td>5</td><td>日落后 5–10 分钟拍城市亮灯（蓝调），然后立刻去排队坐车下山</td><td>15min</td></tr></table>
+<img class="spot-img" src="assets/images/luhuitou.jpg" alt="鹿回头" loading="lazy"><p class="imgcap">鹿回头山顶俯瞰三亚湾与凤凰岛</p>
+<div class="notes"><div class="note"><b>机位：</b>北亭观景台正面拍凤凰岛＋三亚湾；鹿回头雕塑侧面剪影；半山步道回看台人最少</div><div class="note orange"><b>避坑：</b>景区免费，门口「低价套票／带路免排队／VIP 抄近道」都是智商税；山上猴子会挠人，别喂别靠近</div><div class="note"><b>时间：</b>我们 D2 只给 40 分钟，鳳其凰只能快速喝一杯或打包；想坐庭院慢慢喝，就得把帆船港那站砍掉</div><div class="note"><b>体力：</b>下观光车后还有 800m 步道，穿好走的鞋；山顶风大带薄外套，蚊虫多带驱蚊</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7471139784036076857" target="_blank" rel="noopener">抖音·17:00 上山等日落实拍</a> · <a href="https://www.iesdouyin.com/share/video/7700434467676014201" target="_blank" rel="noopener">抖音·免费预约＋观光车 28 全攻略</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge A">A6</span><h3>亿恒夜市</h3><span class="timechip">19:35–21:30 · 约 1 小时 55 分（吃＋逛）</span></div>
 <p class="lead">三亚本地人去的夜市，不是游客夜市。认准海润路 22 号、火车头旁边那个「亿恒」，B 区吃、A 区逛。</p>
 <details open><summary>导航 / 吃什么 / 避坑</summary>
 <div class="navline"><b>导航：</b>「亿恒夜市」海润路 22 号（火车头旁）；门口停车按次<button class="navbtn" data-nav="亿恒夜市">一键导航</button></div>
@@ -497,10 +500,10 @@ details.spots .dwrap{padding:12px 0 0}
 </details>
 
 <details class="daytl spots" id="spotday3">
-<summary class="gh"><span class="gnum">D3</span><span class="gcol"><b>12/01 周二 · 4 个点</b><span class="gprev">蜈支洲岛 · 南山文化旅游区 · 第一市场夜市 · 椰梦长廊</span></span><span class="gtg"></span></summary>
+<summary class="gh"><span class="gnum">D3</span><span class="gcol"><b>12/01 周二 · 4 个点</b><span class="gprev">蜈支洲岛 · 南山文化旅游区 · 椰梦长廊 · 第一市场夜市</span></span><span class="gtg"></span></summary>
 <div class="dwrap">
 <div class="spot">
-<div class="spot-head"><span class="badge D">D3</span><h3>蜈支洲岛</h3></div>
+<div class="spot-head"><span class="badge A">A1</span><h3>蜈支洲岛</h3><span class="timechip">08:30–13:00 · 约 4.5 小时（含往返船＋六站）</span></div>
 <p class="lead">三亚水质最好的一座岛。六站观光车就是它的全部玩法，顺序和节奏决定这一上午值不值；这一版不玩水上项目，时间留给下午的南山。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「蜈支洲岛 3 号停车场」（游客中心对面）；停车 8 元<button class="navbtn" data-nav="蜈支洲岛">一键导航</button></div>
@@ -545,7 +548,7 @@ details.spots .dwrap{padding:12px 0 0}
 <p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7695608053697235686" target="_blank" rel="noopener">抖音·六站顺序别弄反（逐站讲取舍）</a> · <a href="https://www.iesdouyin.com/share/video/7643660674208204401" target="_blank" rel="noopener">抖音·豪华电瓶车六站都能下</a></p>
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D3</span><h3>南山文化旅游区</h3></div>
+<div class="spot-head"><span class="badge A">A2</span><h3>南山文化旅游区</h3><span class="timechip">15:10–17:00 · 约 110 分钟（只走观音＋南山寺）</span></div>
 <p class="lead">下午这一档只做两件事：南海观音和南山寺。园区太大，全靠 30 元小火车接驳——但顺序排错，就得在观音站多排一小时队。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「南山文化旅游区」；景区停车场 8 元<button class="navbtn" data-nav="南山文化旅游区">一键导航</button></div>
@@ -580,18 +583,7 @@ details.spots .dwrap{padding:12px 0 0}
 <p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7675588063007580901" target="_blank" rel="noopener">抖音·先跳观音站再回头的顺序技巧</a> · <a href="https://www.iesdouyin.com/share/video/7613307137804062002" target="_blank" rel="noopener">抖音·小火车全部站点实拍</a></p>
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D3</span><h3>第一市场夜市</h3></div>
-<p class="lead">三亚最老的海鲜市场＋夜市，买完找店加工。四个人吃海鲜性价比高，但加工费是最大的坑。</p>
-<details open><summary>导航 / 分步玩法 / 避坑</summary>
-<div class="navline"><b>导航：</b>「三亚第一市场」；附近车位紧，停国购广场再步行<button class="navbtn" data-nav="第一市场夜市">一键导航</button></div>
-
-<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>市场里挑海鲜，认准带孔的「诚信框」沥干水再上秤，买完自己复秤</td><td>30min</td></tr><tr><td>2</td><td>找加工店前先问总价：按斤还是按做法、含不含配菜，谈拢再交货</td><td>15min</td></tr><tr><td>3</td><td>等菜时逛夜市，买炒冰、清补凉</td><td>30min</td></tr><tr><td>4</td><td>吃完买水果，莲雾、释迦、芒果可帮切、能快递</td><td>20min</td></tr></table>
-<img class="spot-img" src="assets/images/diyishichang.jpg" alt="第一市场夜市" loading="lazy"><p class="imgcap">三亚第一市场夜市：先挑海鲜，再找店加工</p>
-<div class="notes"><div class="note orange"><b>避坑：</b>2026-11-25 有帖实拍：海鲜 880、加工费 549——加工费能接近海鲜价，一定先问总价再下单</div><div class="note orange"><b>避坑：</b>一路跟着你的「代购」别跟，自己挑最稳；厨房能不能看、有没有监控，进店先确认</div><div class="note"><b>价格：</b>四人一桌海鲜＋加工，按 400–700 元准备；点菜前把总价写在单子上</div></div>
-<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7690034011195837730" target="_blank" rel="noopener">抖音·第一市场实地探访（优缺点＋避坑）</a> · <a href="https://www.iesdouyin.com/share/video/7712106575280732795" target="_blank" rel="noopener">抖音·加工费 549 实拍提醒</a></p>
-</details></div>
-<div class="spot">
-<div class="spot-head"><span class="badge D">D3</span><h3>椰梦长廊</h3></div>
+<div class="spot-head"><span class="badge A">A3</span><h3>椰梦长廊</h3><span class="timechip">18:00–18:30 · 约 30 分钟（赶日落卡点）</span></div>
 <p class="lead">三亚湾整条滨海带状公园，日落时椰林剪影最好看。这一版安排了两遍：D2 傍晚在酒店对面走一段，D3 从南山回来再赶一场。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「三亚湾 5 号停车场」或「15 号新能源停车场」看日落（5 号燃油车进不去）；只拍椰林导「16 号停车场」<button class="navbtn" data-nav="椰梦长廊">一键导航</button></div>
@@ -600,6 +592,17 @@ details.spots .dwrap{padding:12px 0 0}
 
 <div class="notes"><div class="note"><b>时间：</b>11 月底日落约 18:00，17:50 到场就够</div><div class="note orange"><b>停车：</b>22 公里、31 个停车场，一定按编号导；5 号／15 号看日落，16 号「小加州」椰林曾有暂停营业，去之前看一眼</div><div class="note orange"><b>避坑：</b>长廊很长，别贪走；选酒店对面或第一市场附近这两段就够</div></div>
 
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge A">A4</span><h3>第一市场夜市</h3><span class="timechip">19:00–21:55 · 约 2 小时 55 分（吃＋买水果）</span></div>
+<p class="lead">三亚最老的海鲜市场＋夜市，买完找店加工。四个人吃海鲜性价比高，但加工费是最大的坑。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「三亚第一市场」；附近车位紧，停国购广场再步行<button class="navbtn" data-nav="第一市场夜市">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>市场里挑海鲜，认准带孔的「诚信框」沥干水再上秤，买完自己复秤</td><td>30min</td></tr><tr><td>2</td><td>找加工店前先问总价：按斤还是按做法、含不含配菜，谈拢再交货</td><td>15min</td></tr><tr><td>3</td><td>等菜时逛夜市，买炒冰、清补凉</td><td>30min</td></tr><tr><td>4</td><td>吃完买水果，莲雾、释迦、芒果可帮切、能快递</td><td>20min</td></tr></table>
+<img class="spot-img" src="assets/images/diyishichang.jpg" alt="第一市场夜市" loading="lazy"><p class="imgcap">三亚第一市场夜市：先挑海鲜，再找店加工</p>
+<div class="notes"><div class="note orange"><b>避坑：</b>2026-11-25 有帖实拍：海鲜 880、加工费 549——加工费能接近海鲜价，一定先问总价再下单</div><div class="note orange"><b>避坑：</b>一路跟着你的「代购」别跟，自己挑最稳；厨房能不能看、有没有监控，进店先确认</div><div class="note"><b>价格：</b>四人一桌海鲜＋加工，按 400–700 元准备；点菜前把总价写在单子上</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7690034011195837730" target="_blank" rel="noopener">抖音·第一市场实地探访（优缺点＋避坑）</a> · <a href="https://www.iesdouyin.com/share/video/7712106575280732795" target="_blank" rel="noopener">抖音·加工费 549 实拍提醒</a></p>
 </details></div></div>
 </details>
 
@@ -607,7 +610,7 @@ details.spots .dwrap{padding:12px 0 0}
 <summary class="gh"><span class="gnum">D4</span><span class="gcol"><b>12/02 周三 · 2 个点</b><span class="gprev">万绿园 · 美兰机场还车</span></span><span class="gtg"></span></summary>
 <div class="dwrap">
 <div class="spot">
-<div class="spot-head"><span class="badge D">D4</span><h3>万绿园</h3></div>
+<div class="spot-head"><span class="badge A">A1</span><h3>万绿园</h3><span class="timechip">10:45–11:05 · 约 20 分钟（只走东门椰林段）</span></div>
 <p class="lead">海口市区最大的一片滨海草坪，回程路上顺路停 15 分钟。这一站只拍椰林和海，不进园深处。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「万绿园（东门）」；西门／南门都有停车场，几元一次<button class="navbtn" data-nav="万绿园">一键导航</button></div>
@@ -618,7 +621,7 @@ details.spots .dwrap{padding:12px 0 0}
 
 </details></div>
 <div class="spot">
-<div class="spot-head"><span class="badge D">D4</span><h3>美兰机场还车</h3></div>
+<div class="spot-head"><span class="badge A">A2</span><h3>美兰机场还车</h3><span class="timechip">12:20–12:45 · 约 25 分钟（验车拍照交钥匙）</span></div>
 <p class="lead">还车是全程最后一道手续，顺序错了会在柜台前多耗半小时。按这四步走，12:20 到、12:45 能进航站楼。</p>
 <details open><summary>导航 / 分步玩法 / 避坑</summary>
 <div class="navline"><b>导航：</b>「美兰机场还车点」；进机场前先把油加满，找机场附近的加油站<button class="navbtn" data-nav="美兰机场还车">一键导航</button></div>
