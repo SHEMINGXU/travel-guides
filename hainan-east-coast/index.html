@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海南环岛 4天3晚 · 自驾攻略（海口进出 · 4 人）</title>
+<meta name="description" content="海南东线环岛 4 天 3 晚自驾完整攻略：海口骑楼老街、云洞图书馆、铜鼓岭、潭门、亚龙湾、鹿回头、蜈支洲、南山、第一市场；含交互地图、逐时时间线、各点怎么玩、四人预算、携带清单、预订待办。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23087DA7%22 d=%22M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/leaflet.css">
+<style>
+:root{
+  --main:#087DA7; --bg:#F5F9FC; --card:#FFFFFF; --deep:#18334B;
+  --sub:#637789; --line:#DFEAF1; --accent:#E57554; --tip:#FFF7ED; --ok:#2E7D32;
+  --d1:#087DA7; --d2:#3E97B8; --d3:#E57554; --d4:#637789;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--deep);line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+header.hero{position:relative;background:#0B5E7D url(assets/images/hero.jpg) center/cover no-repeat;color:#fff;padding:104px 0 34px;margin-bottom:16px}
+header.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(8,30,42,.88) 0%,rgba(8,30,42,.62) 50%,rgba(8,30,42,.28) 100%)}
+header.hero .wrap{position:relative;z-index:1}
+header.hero h1{font-size:26px;margin-bottom:6px}
+header.hero .sub{opacity:.92;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:rgba(255,255,255,.18);padding:4px 12px;border-radius:20px;font-size:13px}
+.alert{background:var(--tip);border:1px solid #F5C99B;color:#8A4B12;padding:10px 14px;border-radius:10px;font-size:13.5px;margin-bottom:16px}
+.alert b{color:#B25E1B}
+h2.sec{font-size:24px;font-weight:900;color:var(--deep);margin:6px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2.sec .tag{font-size:12px;background:var(--main);color:#fff;padding:2px 8px;border-radius:10px;font-weight:400}
+.sec-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--main);margin-top:28px}
+.sec-desc{color:var(--sub);font-size:14px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.badge{font-size:12px;padding:2px 8px;border-radius:8px;font-weight:600;white-space:nowrap}
+.badge.D{background:#EAF3F8;color:var(--main);border:1px solid #CFE3EC}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th{background:#E4F1F7;color:var(--deep);text-align:left;padding:7px 9px;border:1px solid var(--line);font-weight:600}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#FAFCFE}
+td.num{white-space:nowrap;font-weight:700;color:var(--main)}
+.mini{font-size:12px;color:var(--sub)}
+.navbtn{display:inline-flex;align-items:center;gap:6px;background:var(--main);color:#fff;border:none;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;margin-top:6px}
+.navbtn:hover{background:#0B5E7D}
+details{margin:12px 0}
+details summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#fff;background:var(--main);padding:10px 16px;border-radius:999px;list-style:none;outline:none;user-select:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(8,125,167,.28)}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"";width:0;height:0;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+details summary::after{content:"展开";font-size:12px;font-weight:500;opacity:.9;border:1px solid rgba(255,255,255,.55);padding:1px 9px;border-radius:999px}
+details[open] summary{background:var(--deep);margin-bottom:14px}
+details[open] summary::before{border-left:none;border-top:6px solid #fff;border-right:4px solid transparent;border-left:4px solid transparent}
+details[open] summary::after{content:"收起"}
+details .inner{padding:0}
+details.daytl{margin:14px 0}
+details.daytl summary{display:flex;align-items:center;gap:10px;background:#fff;color:var(--deep);border:1px solid var(--line);border-left:4px solid var(--main);border-radius:14px;padding:14px 16px;font-size:14px;box-shadow:0 2px 8px rgba(24,51,75,.06)}
+details.daytl summary::before{content:"";flex:0 0 auto;width:0;height:0;border-left:7px solid var(--main);border-top:5px solid transparent;border-bottom:5px solid transparent}
+details.daytl summary::after{content:"展开";margin-left:auto;background:var(--main);color:#fff;border:none;font-size:12px;padding:3px 12px;border-radius:999px}
+details.daytl[open] summary{border-color:var(--main);box-shadow:0 3px 12px rgba(8,125,167,.16)}
+details.daytl[open] summary::before{border-left:none;border-top:7px solid var(--main);border-right:5px solid transparent;border-left:5px solid transparent}
+details.daytl[open] summary::after{content:"收起";background:var(--deep)}
+details.daytl summary b{font-size:15px;font-weight:800;color:var(--main);letter-spacing:.02em}
+details.daytl summary .dtxt{font-weight:600;color:var(--deep);font-size:13.5px;line-height:1.35}
+details.daytl summary .dkm{color:#637789;font-size:12px;border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
+details.daytl summary .dcnt{color:#8a99a6;font-size:12px;white-space:nowrap}
+details.daytl .dwrap{padding-top:4px}
+.tlbar{display:flex;gap:8px;margin:14px 0 6px}
+.tlbar button{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--main);background:#F5F9FC;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tlbar button:hover{background:#DFEAF1}
+table.dish th{background:#FFF7ED}
+table.dish td:last-child{white-space:nowrap;color:#637789}
+.sketch{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#F5F9FC}
+.sketch svg{display:block;width:100%;height:auto}
+/* 各点怎么玩：分组头做成深色带，跟上面的逐时条区分开 */
+details.spots summary{background:var(--deep);color:#fff;border:none;border-left:none;border-radius:12px;padding:12px 16px;box-shadow:0 3px 10px rgba(24,51,75,.18);gap:12px}
+details.spots summary::before,details.spots[open] summary::before{content:none;display:none}
+details.spots summary::after,details.spots[open] summary::after{content:none;display:none}
+details.spots summary .gnum{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
+details.spots summary .gcol{display:flex;flex-direction:column;gap:3px;min-width:0}
+details.spots summary .gcol b{color:#fff;font-size:13.5px;font-weight:700}
+details.spots summary .gprev{color:rgba(255,255,255,.72);font-size:12px;font-weight:400;line-height:1.35}
+details.spots summary .gtg{margin-left:auto;flex:0 0 auto;color:#fff;font-size:12px;border:1px solid rgba(255,255,255,.45);padding:3px 12px;border-radius:999px}
+details.spots[open] summary{box-shadow:0 4px 14px rgba(24,51,75,.26)}
+details.spots summary .gtg::after{content:"展开"}
+details.spots[open] summary .gtg::after{content:"收起"}
+details.spots .dwrap{padding:12px 0 0}
+/* 点位卡自己的开关改小改轻，避免和分组头、逐时条撞脸 */
+.spot details > summary{display:inline-flex;width:auto;max-width:100%;font-size:12.5px;padding:7px 13px;background:#F5F9FC;color:var(--main);border:1px solid var(--line);box-shadow:none;gap:7px}
+.spot details > summary::after{content:none;display:none}
+.spot details[open] > summary{background:var(--main);color:#fff;border-color:var(--main)}
+.spot details[open] > summary::after{content:none;display:none}
+.spot details summary::before{border-left-color:var(--main);border-top-width:4px;border-bottom-width:4px}
+.spot details summary::after{content:none}
+.spot details[open] > summary{margin-bottom:12px}
+.spot details[open] summary::before{border-left:none;border-top:5px solid #fff;border-right:3px solid transparent;border-left:3px solid transparent}
+#map{width:100%;height:460px;border-radius:12px;z-index:1;background:#AAD3DF}
+.map-box{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.map-legend{background:#fff;padding:8px 12px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.22);font-size:12.5px;line-height:1.8;color:var(--deep)}
+.map-legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.map-note{font-size:12.5px;color:var(--sub);margin:0 2px 14px}
+.leaflet-container,.leaflet-container *{font-family:inherit}
+.tl{margin:4px 0 10px}
+.tl .row{display:grid;grid-template-columns:96px 22px 1fr;align-items:start;padding:6px 0}
+.tl .time{font-size:13px;font-weight:700;color:var(--main);white-space:nowrap}
+.tl .axis{position:relative;height:100%;border-left:2px solid var(--line);margin-left:9px}
+.tl .axis .dot{position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.tl .body b{font-size:14.5px}
+.tl .body p{font-size:13px;color:var(--sub);margin-top:2px}
+.spot{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.spot-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spot-head h3{font-size:16.5px}
+.lead{font-size:14px;color:#274A5E;margin:6px 0 2px}
+.navline{font-size:13px;background:#F3F9FC;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0}
+.spot-img{width:100%;border-radius:10px;margin:10px 0 4px;display:block}
+.imgcap{font-size:12px;color:var(--sub);margin:0 0 8px}
+.notes .note{font-size:13px;padding:6px 10px;border-left:3px solid var(--main);background:#F7FBFD;margin:6px 0;border-radius:0 6px 6px 0}
+.notes .note.orange{border-left-color:var(--accent);background:var(--tip)}
+.packbox{margin-right:8px;accent-color:var(--main)}
+.pack tr.packed td{color:#9BAAB4;text-decoration:line-through}
+.vidrow{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:13.5px}
+.vidrow p{font-size:12.5px;color:var(--sub);margin-top:2px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 4px}
+.kv .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.kv .box b{display:block;font-size:14px;margin-bottom:2px;color:var(--main)}
+.bud td:first-child,.bud th:first-child{white-space:nowrap;width:58px}
+.ver td:last-child,.ver th:last-child{white-space:nowrap}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(245,249,252,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topnav ul{display:flex;gap:14px;list-style:none;overflow-x:auto;padding:8px 16px;font-size:13px;max-width:960px;margin:0 auto}
+.topnav a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.topnav a:hover{color:var(--main)}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,30,40,.55);z-index:60;align-items:center;justify-content:center}
+.modal .box{background:#fff;border-radius:14px;padding:16px;width:min(340px,86vw)}
+.modal .box h4{font-size:15px;margin-bottom:4px}
+.modal .box p{font-size:12.5px;color:var(--sub);margin-bottom:10px}
+.modal .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal .grid a{display:block;text-align:center;padding:12px 6px;border-radius:10px;background:#F3F9FC;border:1px solid var(--line);color:var(--deep);text-decoration:none;font-size:13.5px;font-weight:600}
+.modal .grid a:hover{background:#E4F1F7}
+@media(max-width:640px){
+  header.hero{padding:72px 0 26px}
+  header.hero h1{font-size:21px}
+  h2.sec{font-size:19px}
+  #map{height:340px}
+  .tl .row{grid-template-columns:74px 18px 1fr}
+  .tl .time{font-size:12px}
+  table{font-size:12.5px}
+  .spot{padding:12px 12px}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>海南环岛 4 天 3 晚 · 自驾攻略</h1>
+<p class="sub">海口进、海口取还车，东线环岛：文昌 → 琼海 → 万宁 → 三亚 → 回海口</p>
+<div class="chips">
+<span class="chip">4 人 · 2 间房</span><span class="chip">11/29–12/02</span><span class="chip">20 站短停</span><span class="chip">全程约 900km</span><span class="chip">三晚都排到 00:00</span>
+</div></div></header>
+
+<nav class="topnav"><ul>
+<li><a href="#map-sec">地图</a></li><li><a href="#overview">速览</a></li><li><a href="#prepare">行前</a></li>
+<li><a href="#day1">D1</a></li><li><a href="#day2">D2</a></li><li><a href="#day3">D3</a></li><li><a href="#day4">D4</a></li>
+<li><a href="#how">怎么玩</a></li><li><a href="#backup">备选</a></li><li><a href="#budget">预算</a></li><li><a href="#pack">清单</a></li><li><a href="#videos">视频</a></li><li><a href="#verify">核验</a></li>
+</ul></nav>
+
+<div class="wrap">
+<div class="alert"><b>时效提示（2026-11-26 核验）</b>：云洞图书馆须提前 7 天预约、周一闭馆；铜鼓岭 16:00 后只能买门票＋缆车、不能纯爬山，17:00 停止检票，门票须提前 1 小时买；南山下午场 13:00–17:00 检票、15:30 前必须入园；<b>12/01 第三晚住宿仍未定</b>，机票价格未填。</div>
+
+<span class="sec-tag">MAP</span>
+<h2 class="sec" id="map-sec">行程点位地图 <span class="tag">20 站 · 四天配色</span></h2>
+<p class="sec-desc">按天配色，点开看时间、车程与要点。底图默认离线瓦片，右上角「底图」可切高德／Esri；离线显示不全时会自动换在线源。</p>
+<div class="map-box"><div id="map"></div></div>
+<p class="map-note">红蓝＝D1 海口→博鳌｜浅蓝＝D2 博鳌→三亚｜橙＝D3 蜈支洲／南山｜灰＝D4 回海口。虚线是西线备选（本次不走）。</p>
+
+<span class="sec-tag">OVERVIEW</span>
+<h2 class="sec" id="overview">行程速览</h2>
+<p class="sec-desc">四天三晚、三晚都排到零点左右、每天睡 6.5 小时。D2、D3 白天强度大，夜里累了就砍酒吧那一档，夜市本身坐着吃，不耗体力。</p>
+<div class="card"><table>
+<tr><th>日期</th><th>主线</th><th>核心内容</th><th>住宿</th></tr><tr><td><b>D1</b><br><span class="mini">11/29 周日</span></td><td>海口 → 文昌 → 博鳌</td><td>骑楼老街 → 钟楼 → 云洞 → 铺前 → 铜鼓岭 → 昌辉 → 博鳌夜</td><td>伽澜海景（11/29 一晚）</td></tr><tr><td><b>D2</b><br><span class="mini">11/30 周一</span></td><td>博鳌 → 万宁 → 三亚</td><td>潭门 → 山钦湾 → 石梅湾／日月湾 → 亚龙湾 → 太阳湾 → 帆船港 → 鹿回头 → 亿恒夜市</td><td>voco 三亚湾（11/30 一晚）</td></tr><tr><td><b>D3</b><br><span class="mini">12/01 周二</span></td><td>三亚</td><td>蜈支洲六站 → 后海午饭 → 南山 → 椰梦长廊 → 第一市场</td><td>待定（三亚湾最优）</td></tr><tr><td><b>D4</b><br><span class="mini">12/02 周三</span></td><td>三亚湾 → 海口 → 潮汕</td><td>回程 296km → 万绿园 → 还车 → 20:15 飞</td><td>—</td></tr>
+</table></div>
+<div class="kv">
+<div class="box"><b>硬锚点</b>D3 08:30 首班船／15:30 南山入园／12:20 D4 还车／20:15 回程航班</div>
+<div class="box"><b>车程口径</b>每天 3–4 小时；D1 约 270km、D2 约 240km、D3 147km、D4 296km</div>
+<div class="box"><b>人数与房</b>4 人 2 间房；伽澜、voco 各一晚，第三晚可选大东海</div>
+<div class="box"><b>节奏</b>单站停留 15–60 分钟，不留「自由活动」空档</div>
+</div>
+
+<span class="sec-tag">PREPARE</span>
+<h2 class="sec" id="prepare">行前准备</h2>
+<p class="sec-desc">三块分开看：现在就得订的、出发前 48 小时打电话核的、到当地再办的。有时限的先办，别等攻略做完。</p>
+<details><summary>行前核验结果（2026-11-28 14:00 核）</summary><div class="inner"><table>
+<tr><th>项目</th><th>时间／对象</th><th>要点</th><th>备注</th></tr><tr><td>天气 11/29–12/02</td><td>海口 24/20℃ 中雨转多云；三亚 29–31℃ 小雨间多云</td><td>海南气象台：受偏东气流影响，东半部小到中雨</td><td>带雨衣＋速干衣，行程不靠伞</td></tr><tr><td>海况 11/29–11/30</td><td>东部、南部海面 6 级、阵风 7–8 级</td><td>30 日起回落到 5–6 级、阵风 7</td><td>蜈支洲 D3 有停航风险，备好 B 案</td></tr><tr><td>暴雨点位 11/29–30</td><td>陵水、万宁、琼海个别乡镇有暴雨</td><td>海南气象台 11/27 预报</td><td>D2 山钦湾陡坡＋日月湾海边注意</td></tr><tr><td>蜈支洲船班</td><td>运营 08:30–18:30；上岛 08:30–16:00、下岛 09:00–18:30</td><td>官方微博＋去哪儿 2026/11–12 口径</td><td>首班 08:30，别误了 16:00 上岛末班</td></tr><tr><td>云洞预约</td><td>提前 3 天、上午 10 点放号，每天 500 人</td><td>海口旅文局官网</td><td>11/29 的号已放完，刷候补</td></tr><tr><td>南山门票</td><td>旺季 129＋游览车 30；下午场 13:00–17:00 检票</td><td>南山官网</td><td>买下午场，13:00 后进园</td></tr><tr><td>鹿回头</td><td>免费、0 元预约、观光车 28</td><td>景区官网＋三亚市政府</td><td>现场扫码预约即可，不用提前买票</td></tr><tr><td>第三晚 12/01</td><td>仍未定</td><td>三亚湾同区续住最省事</td><td>今天必须定，否则 D4 早上没地方放行李</td></tr></table></div></details><details><summary>现在就要订的</summary><div class="inner"><table>
+<tr><th>项目</th><th>时间／对象</th><th>要点</th><th>备注</th></tr><tr><td>云洞图书馆</td><td>11/29 12:45 场</td><td>提前 3 天、上午 10 点放号，每天 500 人</td><td>11/26 已放号；现在只能刷候补捡退号</td></tr><tr><td>蜈支洲门船票 ×4</td><td>D3 08:30 首班</td><td>门船票 144 上下，观光车选 138 档</td><td>提前一天网上买，现场只取票</td></tr><tr><td>南山下午场票 ×4</td><td>D3 15:00 入园</td><td>129＋游览车 30，13:00–17:00 检票</td><td>15:30 前必须入园</td></tr><tr><td>伽澜海景 2 间</td><td>11/29 一晚</td><td>鳌庄路 1 号，楼下免费停车</td><td>两间房，确认房型与到店时间</td></tr><tr><td>voco 三亚湾 2 间</td><td>11/30 一晚</td><td>三亚湾路 190 号，押金 500／晚；房费含 2 份早餐</td><td>另 2 人早餐自理，出门吃海南粉</td></tr><tr><td>第三晚 12/01</td><td>待定</td><td>三亚湾同区最省事；大东海吃饭方便；亚龙湾 D4 多开 30km</td><td>未定，定了才谈得上预算收口</td></tr><tr><td>机票 ×4</td><td>11/29 去程、12/02 回程</td><td>去程 06:20–10:00；回程 20:15–22:00</td><td>价格待填进预算</td></tr></table></div></details><details><summary>停车速查（开车的人存着）</summary><div class="inner"><table>
+<tr><th>项目</th><th>时间／对象</th><th>要点</th><th>备注</th></tr><tr><td>骑楼老街</td><td>「骑楼老街第 1 停车场」</td><td>地下、凉；满按 4→3→1→2 找</td><td>待核</td></tr><tr><td>云洞图书馆</td><td>「世纪公园 2 号停车场」</td><td>出口对面就是馆，步行 500m</td><td>5／天</td></tr><tr><td>铜鼓岭</td><td>「铜鼓岭游客中心」</td><td>带身份证取票＋换乘观光车</td><td>按次</td></tr><tr><td>昌辉鸡饭店</td><td>文建六横路 银字度假酒店对面</td><td>门口路边停</td><td>免费</td></tr><tr><td>博鳌伽澜</td><td>「伽澜海景酒店」鳌庄路 1 号</td><td>楼下，晚上不用动车</td><td>免费</td></tr><tr><td>潭门渔港</td><td>「潭门渔港」</td><td>市场旁小场，早市 8:30 前空</td><td>按次</td></tr><tr><td>山钦湾燕子洞</td><td>「正门岭大桥」</td><td>只停桥头路边，车下不到沙滩</td><td>免费</td></tr><tr><td>石梅湾／日月湾</td><td>「石梅湾」→「日月湾」</td><td>两个湾各停一次，相距 10km</td><td>按次</td></tr><tr><td>太阳湾</td><td>「太阳湾柏悦酒店」（不进酒店）</td><td>公路尽头右侧场，左侧下海通道</td><td>5／时</td></tr><tr><td>半山半岛帆船港</td><td>「半山半岛帆船港」</td><td>码头外围找位</td><td>按次</td></tr><tr><td>亚龙湾</td><td>「百花谷停车场」</td><td>地下，出口对面即公共通道</td><td>5–6／时</td></tr><tr><td>鹿回头</td><td>「鹿回头风景区」</td><td>园区车位，淡季常不收费</td><td>0–40／天</td></tr><tr><td>蜈支洲岛</td><td>「蜈支洲岛 3 号停车场」</td><td>游客中心正对面；满则生态场</td><td>8／24h</td></tr><tr><td>南山</td><td>「南山文化旅游区 P2」</td><td>离大门 2.8km，免费大巴接驳</td><td>约 20／天</td></tr><tr><td>椰梦长廊</td><td>「三亚湾 5 号／15 号停车场」</td><td>看日落；燃油车进不了 5 号</td><td>按次</td></tr><tr><td>第一市场</td><td>「国购广场」</td><td>步行过街进市场，别开进市场</td><td>按次</td></tr><tr><td>万绿园</td><td>「万绿园东门」</td><td>门口路边，15 分钟快闪</td><td>按次</td></tr><tr><td>美兰还车</td><td>机场还车点</td><td>先加满油、留油单、四角拍照</td><td>0</td></tr></table></div></details><details><summary>驾驶分工（两人轮换）</summary><div class="inner"><table>
+<tr><th>项目</th><th>时间／对象</th><th>要点</th><th>备注</th></tr><tr><td>D1 海口→文昌</td><td>海口取车后第一段 24km</td><td>机场→骑楼由 A 开；骑楼→铺前换 B</td><td>取车当场试后备箱、拍四角</td></tr><tr><td>D1 铺前→博鳌</td><td>97km＋69.6km 两段长途</td><td>铜鼓岭下山后换回 A；每 2 小时停 10 分钟</td><td>夜里最后一段尽量由不喝酒的人开</td></tr><tr><td>D2 万宁→三亚</td><td>石梅湾→亚龙湾 99km</td><td>山钦湾出来后换 B；雨天降速</td><td>暴雨区段不开夜车</td></tr><tr><td>D4 三亚→海口</td><td>273–296km／3.5h+</td><td>第一段 A、服务区换 B；末段进城由 B 开</td><td>07:00 前出发，别压 12:20 还车</td></tr></table></div></details><details><summary>出发前 48 小时要打电话核的</summary><div class="inner"><table>
+<tr><th>项目</th><th>时间／对象</th><th>要点</th><th>备注</th></tr><tr><td>南山游览车末班</td><td>0898-88837937</td><td>问 17:00 出园还能不能坐上车</td><td>两种说法：17:00／18:40</td></tr><tr><td>蜈支洲首班船＋末班船</td><td>景区售票处</td><td>首班几点、末班几点、船票是否分时段</td><td>淡季首班常在 08:00–09:00</td></tr><tr><td>英子烤海鲜</td><td>0898-62778769</td><td>11/29 晚是否营业、要不要留位</td><td>四人建议提前订</td></tr><tr><td>昌辉鸡饭店</td><td>0898-63287288</td><td>晚市 17:13 到是否要等位</td><td>四人一桌</td></tr><tr><td>伽澜海景</td><td>酒店前台</td><td>停车位、夜泳池闭池时间</td><td>—</td></tr><tr><td>voco 三亚湾</td><td>订单页</td><td>两间房是否同层、早餐 7:00 开</td><td>早餐 158／人</td></tr><tr><td>租车门店</td><td>订单页</td><td>四人四箱车型是否够、不计免赔是否含</td><td>取车当场试后备箱</td></tr></table></div></details>
+<details><summary>到当地再办的</summary><div class="inner"><p style="font-size:13.5px">取车时绕车拍四角、拍油量，确认不计免赔；停车优先地下停车楼；海鲜市场先称重再谈加工费；水果买完让店家切、要快递单号。</p></div></details>
+
+<span class="sec-tag">TIMELINE</span>
+<h2 class="sec" id="timeline">逐时行程：四天各一张，点开看</h2>
+<p class="sec-desc">每天一张，默认收起，点日期条展开。手机上不用再一路滑到底。</p>
+<div class="tlbar">
+  <button type="button" onclick="tlAll(true)">全部展开</button>
+  <button type="button" onclick="tlAll(false)">全部收起</button>
+</div>
+<details class="daytl" id="day1">
+<summary><b>D1</b><span class="dtxt">11/29 周日 · 海口进出 · 海口 → 文昌 → 博鳌</span><span class="dkm">270km</span><span class="dcnt">25 条</span></summary>
+<div class="dwrap">
+<p class="sec-desc">倒推自两处硬锚点：10:00 落地、昌辉晚市 17:00 才开。所以上午海口只给骑楼＋云洞，13:05 必须出城，铜鼓岭 15:15 到、16:40 下山，正好接昌辉。</p>
+<div class="card"><div class="tl"><div class="row"><div class="time">03:40</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>起床、洗漱、最后一遍查包</b><p>前一晚把护照、驾照原件＋翻译件、租车预订单放进随身包</p></div></div>
+<div class="row"><div class="time">04:00</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>出门去樟宜机场 T1</b><p>这个点没有地铁，直接叫车；四人拼两车或一台七座</p></div></div>
+<div class="row"><div class="time">04:40</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>值机、托运、过安检</b><p>廉航柜台起飞前 60 分钟关，别晚于 05:20 到柜台</p></div></div>
+<div class="row"><div class="time">06:20–10:00</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>早班机飞海口，落地美兰 T2</b><p>不含免费餐，机上先填好入境卡；3h40</p></div></div>
+<div class="row"><div class="time">10:00–10:40</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>入境、等行李、租车柜台办手续</b><p>押金预授权＋油量拍照，四角各拍一张；四人四箱当场试后备箱</p></div></div>
+<div class="row"><div class="time">10:40–11:03</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>开出机场进城</b><p>24km／23min，走 G1501 转市区</p></div></div>
+<div class="row"><div class="time">11:03–11:10</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>骑楼老街附近停好车</b><p>中山路一带找地下停车楼，停车费待核</p></div></div>
+<div class="row"><div class="time">11:10–12:00</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>骑楼老街：中山路＋水巷口，拍骑楼立面</b><p>南洋骑楼最完整的一片，白天看立面、晚上看灯</p></div></div>
+<div class="row"><div class="time">12:00–12:35</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>午餐 · 姚记辣汤饭（给足 35 分钟）</b><p>水巷口 20 号，胡椒猪杂汤＋海南粉＋清补凉，17–20 元／人；四人四份饭＋一碟青菜＋清补凉，午市到 14:30</p></div></div>
+<div class="row"><div class="time">12:35–12:50</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>长堤路拍钟楼，再回车上</b><p>步行 300m，单程 5 分钟</p></div></div>
+<div class="row"><div class="time">12:50–13:00</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>开车去云洞图书馆</b><p>2km／8min</p></div></div>
+<div class="row"><div class="time">13:00–13:25</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>云洞图书馆：馆外曲线＋海边栈道看世纪大桥（压到 25 分钟）</b><p>需提前 3 天 10:00 抢号，每天限 500 人；进馆 25 分钟够；馆内要鞋套、包寄存、禁三脚架自拍杆，禁食物</p></div></div>
+<div class="row"><div class="time">13:25–14:00</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>开去文昌铺前镇</b><p>39km／35min</p></div></div>
+<div class="row"><div class="time">14:00–14:15</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>铺前港看渔船、打包糟粕醋</b><p>只看港口和生蚝摊 5 分钟，打包一碗车上当加餐；老街和骑楼重复，跳过</p></div></div>
+<div class="row"><div class="time">14:15–15:35</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>车上买铜鼓岭门票，继续开</b><p>97km／80min；门票必须提前 1 小时买，不能现买现用</p></div></div>
+<div class="row"><div class="time">15:35–16:40</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>铜鼓岭：伏波古道 999 级上山＋观景台看月亮湾</b><p>16:00 前入园才允许纯爬山，17:00 停止检票；16:40 前必须下山</p></div></div>
+<div class="row"><div class="time">16:40–17:13</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>开去文昌文城</b><p>37.5km／33min；文建六横路银字度假酒店对面，门口路边停车</p></div></div>
+<div class="row"><div class="time">17:13–18:20</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>晚餐 · 昌辉鸡饭店</b><p>白切文昌鸡＋鸡油饭＋咸鱼茄子煲，人均 75、四人约 300；晚市 17:00 才开</p></div></div>
+<div class="row"><div class="time">18:20–19:15</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>开去博鳌</b><p>69.6km／54min，走 G98；比从铜鼓岭直开只多 10km</p></div></div>
+<div class="row"><div class="time">19:15–19:50</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>入住伽澜海景酒店、放行李洗澡</b><p>鳌庄路 1 号，楼下免费停车；两间房</p></div></div>
+<div class="row"><div class="time">19:50–20:45</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>海的故事街散步：旧船木酒吧＋海边栈道</b><p>住伽澜步行 7–10 分钟；周日没有烟花</p></div></div>
+<div class="row"><div class="time">20:45–22:00</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>酒吧街坐一会儿，或逛听海路金沙晚集</b><p>晚上海风比白天舒服；金沙晚集是节庆夜市，到店问前台是否在办</p></div></div>
+<div class="row"><div class="time">22:00–23:15</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>夜宵 · 英子烤海鲜</b><p>东山街 36 号，活鲜炭烤；备选鳌聚、六姐烤羊腿、众旺烧烤</p></div></div>
+<div class="row"><div class="time">23:15–00:20</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>回酒店：洗澡、导照片，夜泳或沙滩听浪</b><p>闭池时间问前台</p></div></div>
+<div class="row"><div class="time">00:20</div><div class="axis"><span class="dot" style="background:#087DA7"></span></div><div class="body"><b>睡</b><p>D2 07:00 起，约 6.5 小时</p></div></div></div></div>
+</div>
+</details>
+
+<details class="daytl" id="day2">
+<summary><b>D2</b><span class="dtxt">11/30 周一 · 博鳌 → 潭门 → 万宁 → 三亚</span><span class="dkm">240km</span><span class="dcnt">26 条</span></summary>
+<div class="dwrap">
+<p class="sec-desc">倒推自 18:00 日落：鹿回头 17:25 到、17:17 从帆船港走；亚龙湾只给 90 分钟，因为后面还有太阳湾和鹿回头两站。午饭在石梅湾解决（三个选项，到店再定），时间窗 60 分钟；日月湾只留 20 分钟看冲浪。</p>
+<div class="card"><div class="tl"><div class="row"><div class="time">07:00</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>起床、洗漱、换轻便衣服</b></div></div>
+<div class="row"><div class="time">07:20</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>酒店早餐</b><p>伽澜含早；四人吃完再走</p></div></div>
+<div class="row"><div class="time">07:50</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>退房、装车</b></div></div>
+<div class="row"><div class="time">08:05–08:25</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>开去潭门渔港</b><p>15km／18min；玉带滩不去，省下的时间给潭门</p></div></div>
+<div class="row"><div class="time">08:25–09:25</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>潭门早市：看渔港，海鲜粥或椰子饭当早茶</b><p>上午最热闹；10–20 元一碗，市场现买现做</p></div></div>
+<div class="row"><div class="time">09:25–10:00</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>开去万宁山钦湾</b><p>29km／34min</p></div></div>
+<div class="row"><div class="time">10:00–10:30</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>燕子洞：停车后走 10 分钟陡坡下沙滩</b><p>停车费待核；坡陡，穿运动鞋</p></div></div>
+<div class="row"><div class="time">10:30–11:30</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>开去石梅湾／日月湾</b><p>66km／58min</p></div></div>
+<div class="row"><div class="time">11:30–12:30</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>午餐窗口（三选一，到店再定）</b><p>① 石梅湾虎婆香草鸭 60–80／人，现煮等 15 分钟 ② 日月湾冲浪店简餐 30–50／人，最省时间 ③ 兴隆镇后安粉 13／碗，要绕 10km 多 30 分钟；时间窗固定 60 分钟，选 ② 能省 25 分钟给石梅湾或日月湾</p></div></div>
+<div class="row"><div class="time">12:30–12:45</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>石梅湾长滩＋青皮林，拍 15 分钟</b><p>六公里长滩，往人少的尽头走；不下水，水留给亚龙湾</p></div></div>
+<div class="row"><div class="time">12:45–13:05</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>开去日月湾</b><p>10km／15–20 分钟，走滨海路</p></div></div>
+<div class="row"><div class="time">13:05–13:25</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>日月湾看冲浪（压到 20 分钟）</b><p>冲浪长滩＋年轻店群，只拍照不下水；周末车多，别停弯道</p></div></div>
+<div class="row"><div class="time">13:25–14:43</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>直奔亚龙湾，走 G98 陵水—三亚段</b><p>99km／78min；分界洲、清水湾、神州半岛都不停</p></div></div>
+<div class="row"><div class="time">14:43–15:35</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>亚龙湾泡海、冲淋（只剩 52 分钟，别往两头走）</b><p>公共通道进沙滩，冲淋设施齐；这是全程最能下水的一片</p></div></div>
+<div class="row"><div class="time">15:35–15:52</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>开去太阳湾</b><p>9.7km／17min，太阳湾路单行盘山看海</p></div></div>
+<div class="row"><div class="time">15:52–16:30</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>太阳湾：山腰机位拍照＋下海滩</b><p>导航柏悦，路到头停车，走 3–5 分钟下海滩；浪大不下水</p></div></div>
+<div class="row"><div class="time">16:30–16:59</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>开去半山半岛帆船港</b><p>21.7km／29min</p></div></div>
+<div class="row"><div class="time">16:59–17:17</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>帆船港：游艇码头拍照（赶时间可跳过）</b><p>免费；就在鹿回头半岛脚下</p></div></div>
+<div class="row"><div class="time">17:25–18:05</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>鹿回头：三亚湾＋凤凰岛全景，正赶日落</b><p>景区免费、公众号实名预约即可；观光车往返 28 元／人；山顶鳳其凰 Coffee 点一杯再站观景台；日落约 18:00</p></div></div>
+<div class="row"><div class="time">18:05–18:25</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>开去三亚湾酒店</b><p>23km／18min</p></div></div>
+<div class="row"><div class="time">18:25–19:00</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>入住 voco、洗澡</b><p>三亚湾路 190 号；押金 500／晚，免费停车＋充电位；两间房</p></div></div>
+<div class="row"><div class="time">19:00–19:20</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>椰梦长廊门口散步（可选）</b><p>日落已在鹿回头看完，这里只是饭后走走</p></div></div>
+<div class="row"><div class="time">19:35–21:30</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>亿恒夜市：B 区吃海鲜和斑斓椰丝卷，A 区逛伴手礼</b><p>海润路火车头旁，认准「亿恒」；海鲜明码标价</p></div></div>
+<div class="row"><div class="time">21:30–22:20</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>回酒店，门口沙滩夜走听浪</b><p>过一条马路就是海</p></div></div>
+<div class="row"><div class="time">22:55–23:40</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>洗澡，备好明天蜈支洲的装备</b><p>泳衣、拖鞋、防水袋、换洗衣服</p></div></div>
+<div class="row"><div class="time">23:40</div><div class="axis"><span class="dot" style="background:#3E97B8"></span></div><div class="body"><b>睡</b><p>D3 07:00 起，约 7 小时</p></div></div></div></div>
+</div>
+</details>
+
+<details class="daytl" id="day3">
+<summary><b>D3</b><span class="dtxt">12/01 周二 · 蜈支洲 → 南山 → 三亚湾</span><span class="dkm">147km／2h20</span><span class="dcnt">15 条</span></summary>
+<div class="dwrap">
+<p class="sec-desc">定案：不玩项目、六站全看，13:00 下岛、后海吃口饭就往南山开。南山只走南海观音＋南山寺，15:30 前必须入园，17:00 出园正好赶 18:00 椰梦长廊。玩水那套留成备选，下雨或体力不支再切。</p>
+<div class="card"><div class="tl"><div class="row"><div class="time">07:00</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>起床、洗漱、装包</b></div></div>
+<div class="row"><div class="time">07:20–07:45</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>早餐：2 人酒店自助、2 人出门吃</b><p>房费只含 2 份早餐（7:00 开餐）；另 2 人去酒店外吃海南粉 15–20 元，07:45 大堂集合</p></div></div>
+<div class="row"><div class="time">07:45–08:15</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>出酒店，到蜈支洲码头</b><p>32km／27min；停车定位「蜈支洲岛 3 号停车场」，游客中心对面</p></div></div>
+<div class="row"><div class="time">08:30</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>首班船上岛（船程约 20 分钟）</b><p>淡季首班常在 08:00–09:00 之间，现场看；上岛第一件事问末班返程船</p></div></div>
+<div class="row"><div class="time">09:00–12:45</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>观光车六站：海洋之星 20 分、观日岩 15 分、情人谷可跳、情人岛 30 分、茶馆可跳、私人订制 45–60 分</b><p>观光车高峰 11:00–16:00，尽量 11 点前刷完前两站</p></div></div>
+<div class="row"><div class="time">13:00–13:40</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>下岛取车，后海村午饭</b><p>下岛别压到 16:30 之后；后海海鲜粉 25–35 元／碗</p></div></div>
+<div class="row"><div class="time">13:40–15:00</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>开去南山</b><p>75km／80min</p></div></div>
+<div class="row"><div class="time">15:00</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>南山入园</b><p>15:30 前必须进；闭园与停止入园时间行前核</p></div></div>
+<div class="row"><div class="time">15:10–17:00</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>只走南海观音＋南山寺，园内电瓶车直达</b><p>先确认电瓶车末班；没有车要多走 40 分钟</p></div></div>
+<div class="row"><div class="time">17:00–18:00</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>出园，开去椰梦长廊</b><p>40km／50min</p></div></div>
+<div class="row"><div class="time">18:00–18:30</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>椰梦长廊日落</b><p>赶到即看，别指望提前占位</p></div></div>
+<div class="row"><div class="time">19:00–21:10</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>第一市场夜市：不仔客／阿浪（代购＋加工，到店再挑），配炒冰、清补凉</b><p>12.5km／12min；先称重、谈好加工费（约 100 元／桌）</p></div></div>
+<div class="row"><div class="time">21:10–21:55</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>买水果和伴手礼</b><p>莲雾、释迦、芒果可帮切，水果能快递</p></div></div>
+<div class="row"><div class="time">22:15</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>回住处：沙滩夜走或泳池</b><p>voco 只订了 11/30 一晚，12/01 住哪待定</p></div></div>
+<div class="row"><div class="time">00:00</div><div class="axis"><span class="dot" style="background:#E57554"></span></div><div class="body"><b>睡</b><p>全天车程约 147km／2h20</p></div></div></div></div>
+</div>
+</details>
+
+<details class="daytl" id="day4">
+<summary><b>D4</b><span class="dtxt">12/02 周三 · 三亚湾 → 海口 → 潮汕</span><span class="dkm">296km</span><span class="dcnt">12 条</span></summary>
+<div class="dwrap">
+<p class="sec-desc">倒推自 12:20 还车：11:50 必须从万绿园走，10:45 到万绿园只拍 15 分钟。20:15 的航班，12:45 之后有近五小时空档，建议留在机场，别跑远。</p>
+<div class="card"><div class="tl"><div class="row"><div class="time">06:15</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>起床、洗漱、最后打包</b><p>退房前检查充电器、防晒、后备箱</p></div></div>
+<div class="row"><div class="time">06:40</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>早餐：前一晚便利店备好</b><p>voco 7:00 才开，赶不上</p></div></div>
+<div class="row"><div class="time">07:00–08:40</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>出发回海口，走 G98 东线高速</b><p>296km；实际 3.5–3.7h</p></div></div>
+<div class="row"><div class="time">08:40</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>服务区加油＋洗手间＋咖啡</b><p>东线服务区密，每 40–50 分钟能停一次</p></div></div>
+<div class="row"><div class="time">10:45–11:05</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>万绿园东门椰林段快闪拍照</b><p>只在东门一段，进园太深会挤掉午饭</p></div></div>
+<div class="row"><div class="time">11:05–11:50</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>午饭：滨海大道／国贸一带</b><p>海南粉 20–40 元，挑上菜快的；老爸茶 45 分钟起，时间不够别进</p></div></div>
+<div class="row"><div class="time">11:50–12:20</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>开去美兰机场还车点</b><p>22km／27min；机场附近先加满油，留好油单</p></div></div>
+<div class="row"><div class="time">12:20–12:45</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>验车、拍照、交钥匙</b><p>0 异地费；还车点就在机场旁</p></div></div>
+<div class="row"><div class="time">12:45–13:15</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>机场午餐或咖啡，把大件寄存</b><p>20:15 的航班柜台一般 17:30 后才开</p></div></div>
+<div class="row"><div class="time">13:15–17:30</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>空档三选一：机场休息／打车去观澜湖／回市区逛</b><p>建议不跑远，来回各 30 分钟，回程留足</p></div></div>
+<div class="row"><div class="time">17:30–18:40</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>值机、托运、安检</b><p>JD5097 20:15；也可选 22:00 的 9C7692</p></div></div>
+<div class="row"><div class="time">20:15–22:00</div><div class="axis"><span class="dot" style="background:#637789"></span></div><div class="body"><b>飞揭阳潮汕，约 22:00 落地</b><p>落地取行李打车；赶不上末班车就在机场附近吃碗粿条住一晚</p></div></div></div></div>
+</div>
+</details>
+
+<span class="sec-tag">ITINERARY</span>
+<h2 class="sec" id="how">各点怎么玩</h2>
+<p class="sec-desc">每站含导航关键词、步骤／做什么／参考时长、避坑；票价与开放时间标了核验日期，行前一周和出发前一天各再核一次。按天分组，点开看当天的点。</p>
+<div class="tlbar">
+  <button type="button" onclick="tlAll(true)">全部展开</button>
+  <button type="button" onclick="tlAll(false)">全部收起</button>
+</div>
+<details class="daytl spots" id="spotday1">
+<summary class="gh"><span class="gnum">D1</span><span class="gcol"><b>11/29 周日 · 5 个点</b><span class="gprev">骑楼老街 · 云洞图书馆 · 铜鼓岭 · 昌辉鸡饭店 · 博鳌</span></span><span class="gtg"></span></summary>
+<div class="dwrap">
+<div class="spot">
+<div class="spot-head"><span class="badge D">D1</span><h3>骑楼老街</h3></div>
+<p class="lead">不是一条街，是「钟楼—中山路—博爱北路—水巷口—得胜沙」围起来的三公里闭环。本地向导的标准走法是顺时针一圈、不走回头路，约 2 小时；我们只有 70 分钟，走压缩版。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「骑楼老街第 1 停车场」（地下、凉快）；满了按 4→3→1→2 顺序找，第 4 场在新华北路、过马路就是钟楼<button class="navbtn" data-nav="骑楼老街">一键导航</button></div>
+<!-- walking sketch -->
+<div class="sketch"><svg viewBox="0 0 860 470" role="img" aria-label="骑楼老街步行环线示意图">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M0 0 L10 5 L0 10 z" fill="#0F7DA7"/></marker></defs>
+<rect x="0" y="0" width="860" height="470" fill="#F5F9FC"/>
+<text x="24" y="30" font-size="13" fill="#18334B" font-weight="700">骑楼老街步行环线 · 示意图（不按比例）</text>
+<text x="24" y="50" font-size="11.5" fill="#637789">1 钟楼 → 2 中山路 → 3 水巷口（主线 70 分钟）；4 得胜沙／西天庙、5 东门市场为加时片区</text>
+<rect x="96" y="86" width="704" height="26" rx="6" fill="#DFEAF1"/>
+<text x="700" y="104" font-size="11.5" fill="#18334B">长堤路（海边）</text>
+<rect x="96" y="196" width="500" height="26" rx="6" fill="#CFE3EC"/>
+<text x="104" y="214" font-size="11.5" fill="#18334B">中山路 · 主街</text>
+<rect x="96" y="326" width="500" height="24" rx="5" fill="#E8F1F5"/>
+<text x="430" y="344" font-size="11" fill="#18334B">得胜沙路</text>
+<rect x="60" y="112" width="22" height="214" rx="4" fill="#E8F1F5"/>
+<text x="40" y="240" font-size="10.5" fill="#637789" text-anchor="middle" transform="rotate(-90 40 240)">新华北路</text>
+<rect x="576" y="222" width="22" height="104" rx="4" fill="#E8F1F5"/>
+<text x="606" y="252" font-size="10.5" fill="#637789">博爱北路</text>
+<rect x="196" y="222" width="20" height="104" rx="4" fill="#E8F1F5"/>
+<text x="226" y="252" font-size="10.5" fill="#637789">水巷口</text>
+<rect x="300" y="356" width="140" height="24" rx="4" fill="#FFF7ED"/>
+<text x="312" y="372" font-size="10.5" fill="#E57554">西天庙小吃街（义兴街）</text>
+<rect x="660" y="288" width="128" height="58" rx="6" fill="#FFF7ED"/>
+<text x="672" y="310" font-size="10.5" fill="#E57554">东门市场</text>
+<text x="672" y="326" font-size="9.5" fill="#637789">干货／糟粕醋／虾酱</text>
+<rect x="26" y="118" width="30" height="22" rx="4" fill="#0F7DA7"/>
+<text x="31" y="133" font-size="11" fill="#fff">P1</text>
+<text x="22" y="158" font-size="9.5" fill="#637789">第 1 场（地下）</text>
+<circle cx="140" cy="86" r="12" fill="#0F7DA7"/><text x="136" y="90" fill="#fff" font-size="12">1</text>
+<text x="158" y="76" font-size="10.5" fill="#18334B">钟楼</text>
+<circle cx="300" cy="196" r="12" fill="#0F7DA7"/><text x="296" y="200" fill="#fff" font-size="12">2</text>
+<text x="240" y="182" font-size="10.5" fill="#18334B">天后宫 · 非遗馆 · 邱宅</text>
+<circle cx="206" cy="300" r="12" fill="#0F7DA7"/><text x="202" y="304" fill="#fff" font-size="12">3</text>
+<text x="226" y="300" font-size="10.5" fill="#18334B">姚记 · 吴日彪 · 木子巷</text>
+<circle cx="160" cy="326" r="11" fill="#E57554"/><text x="156" y="330" fill="#fff" font-size="11">4</text>
+<circle cx="700" cy="288" r="11" fill="#E57554"/><text x="696" y="292" fill="#fff" font-size="11">5</text>
+<path d="M140 100 L140 178 L186 178" stroke="#0F7DA7" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path d="M206 214 L206 286" stroke="#0F7DA7" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path d="M172 326 L176 326" stroke="#E57554" stroke-width="2" fill="none" marker-end="url(#ar)" opacity=".9"/>
+<path d="M194 306 L170 320" stroke="#E57554" stroke-width="2" fill="none" marker-end="url(#ar)" opacity=".9"/>
+<path d="M150 336 L150 352 L300 352" stroke="#E57554" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".85"/>
+<text x="660" y="360" font-size="10.5" fill="#E57554">5 号再往东 400m 到东门市场（＋25min）</text>
+<text x="24" y="404" font-size="10.5" fill="#637789">蓝点＝主线（钟楼→中山路→水巷口，70 分钟）；橙点＝加时（往西得胜沙／西天庙 +30，再往东东门市场 +25）。</text>
+<text x="24" y="424" font-size="10.5" fill="#637789">巷子窄、GPS 会漂：按「钟楼 → 中山路 → 水巷口」这个顺序认地标，比盯箭头更稳。</text>
+</svg></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>长堤路口拍钟楼，再走到「海口」大字墙（游客中心旁）</td><td>10min</td></tr><tr><td>2</td><td>进中山路：非遗文化馆（二楼）、天后宫、邱宅骑楼邮局，青铜像最有辨识度</td><td>25min</td></tr><tr><td>3</td><td>水巷口：姚记辣汤饭＋吴日彪蒜香排骨＋木子巷虾饼，最后甄大幅老盐芭乐</td><td>35min</td></tr><tr><td>4</td><td>（加时）得胜沙路琼海关旧址→西天庙小吃街；或振东街看未修缮的原貌</td><td>+30min</td></tr><tr><td>5</td><td>（加时）东门市场：海鲜、干货、糟粕醋、虾酱一站买齐伴手礼</td><td>+25min</td></tr><tr><td>6</td><td>回停车场，开出城去云洞</td><td>5min</td></tr></table>
+<img class="spot-img" src="assets/images/qilou.jpg" alt="骑楼老街" loading="lazy"><p class="imgcap">海口骑楼老街中山路夜景（南洋骑楼最完整的一片）</p>
+<div class="notes"><div class="note"><b>时间：</b>完整闭环 3km／2h；我们这档只给 70 分钟，砍掉得胜沙、西天庙、东门市场，保钟楼＋中山路＋水巷口</div><div class="note"><b>机位：</b>两个高点机位都要消费：尚南堂楼上点下午茶、见外民宿 3 楼买饮料或冰淇淋；不想花钱就在中山路地面拍立面</div><div class="note orange"><b>避坑：</b>停车场别乱停：第 1 场地下、第 4 场在新华北路，停错要多走十几分钟；老街范围大，精华全在钟楼到水巷口这一片</div><div class="note"><b>吃：</b>清补凉选文昌邓记或椰语堂（老店、品质稳）；辣汤饭只在姚记吃，午市 14:30 收</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7602615342363364608" target="_blank" rel="noopener">抖音·两小时吃不绕路线（6.8k 赞）</a> · <a href="https://www.iesdouyin.com/share/video/7639307305854536998" target="_blank" rel="noopener">抖音·citywalk 八站全路线</a> · <a href="https://www.iesdouyin.com/share/video/7597373837969214760" target="_blank" rel="noopener">抖音·三公里闭环＋停车顺序</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D1</span><h3>云洞图书馆</h3></div>
+<p class="lead">海边白色曲线建筑，免费开放；真正好用的是馆外——海边栈道正对世纪大桥，是海口最容易出片的一个机位。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「世纪公园 2 号停车场」（5 元／天）：出口对面就是云洞，步行约 500m 到海边栈道和世纪大桥<button class="navbtn" data-nav="云洞图书馆">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>提前 3 天在「海口云洞图书馆」小程序预约：上午 10 点放号（另说 0 点），每天 500 人，周一闭馆，入馆须 8 岁以上</td><td>出发前</td></tr><tr><td>2</td><td>馆外绕一圈拍曲线＋水面倒影</td><td>10min</td></tr><tr><td>3</td><td>海边栈道走到世纪大桥正对面拍桥</td><td>10min</td></tr></table>
+<img class="spot-img" src="assets/images/yundong.jpg" alt="云洞图书馆" loading="lazy"><p class="imgcap">海口云洞图书馆（世纪公园海边，白色曲线建筑）</p>
+<div class="notes"><div class="note"><b>预约：</b>11/29 场已经约到，直接扫码或刷身份证进馆；官方口径是提前 3 天、上午 10 点放号，每天限 500 人</div><div class="note"><b>进馆：</b>门口换鞋套、包寄存，馆内禁食物、禁三脚架和自拍杆、闪光灯关掉；8 岁以下不能进</div><div class="note orange"><b>避坑：</b>没约到就别硬等，馆外照样能拍；馆内只放 500 人／天</div><div class="note"><b>时间：</b>12:45 这一档光最硬，拍建筑反而干净；想拍柔光得傍晚再来（行程里没有第二次）</div></div>
+
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D1</span><h3>铜鼓岭</h3></div>
+<p class="lead">文昌最有分量的一站：山顶能一次看完月亮湾整条弧线，天气好还能看到航天发射场。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「铜鼓岭景区游客中心」；山上有停车场，缆车／观光车另买<button class="navbtn" data-nav="铜鼓岭">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>线上提前 1 小时买票，不能现买现用</td><td>出发前</td></tr><tr><td>2</td><td>车只能停游客中心停车场，带身份证去售票厅取票，再换乘景区观光车上山</td><td>15min</td></tr><tr><td>3</td><td>选伏波古道 999 级上山（899m）或直接坐车；16:00 前入园才允许纯爬山</td><td>40min</td></tr><tr><td>4</td><td>观光车到顶后还要爬约 300 米到打卡点，山顶有饮品和航天观礼台</td><td>20min</td></tr><tr><td>5</td><td>16:40 前必须下山，后面卡着昌辉的晚市</td><td>20min</td></tr></table>
+<img class="spot-img" src="assets/images/tongguling.jpg" alt="铜鼓岭" loading="lazy"><p class="imgcap">铜鼓岭主峰俯瞰月亮湾，远处是文昌航天发射场塔架</p>
+<div class="notes"><div class="note orange"><b>避坑：</b>16:00 后只能买门票＋缆车、不能纯爬山；17:00 停止检票——晚到等于进不去</div><div class="note"><b>体力：</b>999 级台阶约 35–45 分钟，四人里体力最弱的决定节奏；赶时间直接缆车</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7604078183034766498" target="_blank" rel="noopener">抖音·铜鼓岭一日游（伏波古道实拍）</a> · <a href="https://www.iesdouyin.com/share/video/7481516474096520484" target="_blank" rel="noopener">抖音·游客中心停车与换乘</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D1</span><h3>昌辉鸡饭店</h3></div>
+<p class="lead">文昌文城 35 年老店，本地人一大家子来吃的馆子。白切文昌鸡是唯一主角，咸鱼茄子煲被本地食客推成必点；环境普通、上菜快。</p>
+<details open><summary>导航 / 吃什么 / 避坑</summary>
+<div class="navline"><b>导航：</b>「昌辉鸡饭店」（文建六横路，银字度假酒店对面）；门口路边停车<button class="navbtn" data-nav="昌辉鸡饭店">一键导航</button></div>
+
+<table class="dish"><tr><th>必点</th><th>为什么点</th><th>参考价</th></tr><tr><td>白切文昌鸡（一只半）</td><td>皮爽肉紧、鸡味浓，蘸本地偏甜的秘制酱；点阉鸡更香，四人一只半刚好</td><td>约 110／半只·待核</td></tr><tr><td>鸡油饭（四碗）</td><td>鸡油浸过的米饭粒粒分明，空口就能吃一碗；按人头点</td><td>8–12／碗</td></tr><tr><td>咸鱼茄子煲</td><td>35 年老客的必点：咸鱼鲜香＋炸过再煲的茄子，烂糊拌饭最下饭</td><td>45–60</td></tr><tr><td>生爆鸡（半只）</td><td>重口版炒鸡，锅气足，爱吃辣可以加一个</td><td>50–70</td></tr><tr><td>清炒鲜芋梗／地瓜叶</td><td>解腻的一碟，芋梗比地瓜叶更脆甜</td><td>25–35</td></tr><tr><td>冬瓜海螺汤</td><td>清口汤，配鸡不抢味；四个人点一份就够</td><td>35–45</td></tr></table>
+
+<div class="notes"><div class="note orange"><b>避坑：</b>午市 14:00 就收、晚市 17:00 才开，中间两小时不营业；出发前打 0898-63287288 问是否要等位</div><div class="note"><b>点菜：</b>两人半只鸡＋一个茄子煲就饱；四人按「一只半鸡＋茄子煲＋一荤一素＋一汤」点，别被推荐全家福</div><div class="note"><b>加分项：</b>焗鸡是隐藏款：外皮酥、带椰香，想换口味可以拿它替生爆鸡</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7636081569765223801" target="_blank" rel="noopener">抖音·文昌必吃老店（首推咸鱼茄子煲）</a> · <a href="https://www.iesdouyin.com/share/video/7630148549120576458" target="_blank" rel="noopener">抖音·昌辉点菜实拍</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D1</span><h3>博鳌</h3></div>
+<p class="lead">住伽澜这一晚的三件事：海的故事街散步、酒吧街坐一会儿、东山街吃炭烤海鲜。都在步行 10 分钟内。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「伽澜海景酒店」鳌庄路 1 号，楼下免费停车；海的故事街步行 7–10 分钟<button class="navbtn" data-nav="博鳌">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>19:15 入住伽澜（两间房），放行李、洗澡换衣</td><td>20min</td></tr><tr><td>2</td><td>19:50 海的故事街：旧船木酒吧＋海边栈道，走到头再折返</td><td>55min</td></tr><tr><td>3</td><td>20:45 酒吧街坐一会儿，顺便问前台金沙晚集这几天是否在办</td><td>75min</td></tr><tr><td>4</td><td>22:00 英子烤海鲜（东山街 36 号，0898-62778769），活鲜炭烤</td><td>75min</td></tr><tr><td>5</td><td>23:15 回酒店：夜泳或沙滩听浪，闭池时间问前台</td><td>—</td></tr></table>
+
+<div class="notes"><div class="note"><b>备选：</b>烤海鲜还有鳌聚、六姐烤羊腿、众旺烧烤，都在附近；周日博鳌没有烟花</div><div class="note"><b>顺路：</b>伽澜楼下就能停车，晚上这一圈不用动车，四个人可以分开走</div><div class="note"><b>作息：</b>D2 07:00 起、07:20 吃早饭，别在酒吧街拖到 23 点以后</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7597373837969214760" target="_blank" rel="noopener">抖音·博鳌海的故事街夜景实拍</a></p>
+</details></div></div>
+</details>
+
+<details class="daytl spots" id="spotday2">
+<summary class="gh"><span class="gnum">D2</span><span class="gcol"><b>11/30 周一 · 7 个点</b><span class="gprev">潭门渔港 · 山钦湾燕子洞 · 亚龙湾 · 鹿回头 · 石梅湾·日月湾 · 太阳湾·帆船港 · 亿恒夜市</span></span><span class="gtg"></span></summary>
+<div class="dwrap">
+<div class="spot">
+<div class="spot-head"><span class="badge D">D2</span><h3>潭门渔港</h3></div>
+<p class="lead">南海渔港，早市最热闹：船靠岸卸货、岸边直接开煮。这顿当早茶，比酒店自助有本地味。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「潭门中心渔港」；港区边上有停车位<button class="navbtn" data-nav="潭门渔港">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>沿港边走一圈看船和卸货</td><td>20min</td></tr><tr><td>2</td><td>点一碗海鲜粥或椰子饭，加一份海鲜粉</td><td>25min</td></tr><tr><td>3</td><td>市场里买点干货带上车</td><td>15min</td></tr></table>
+
+<div class="notes"><div class="note"><b>时间：</b>上午 8–10 点最热闹，10 点后摊子陆续收</div><div class="note"><b>价格：</b>海鲜粥、椰子饭、海鲜粉 10–20 元，现买现做，比景区餐厅便宜一半</div></div>
+
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D2</span><h3>山钦湾燕子洞</h3></div>
+<p class="lead">火山岩海岸上的海蚀洞，免费、没商业；车下不到海滩，得停在正门岭大桥桥头，再走进去。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「山钦湾燕子洞」或「正门岭大桥」；车停桥头路边，免费，私家车不能下海滩<button class="navbtn" data-nav="山钦湾燕子洞">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>导航「燕子洞」或「正门岭大桥」，车停桥头路边（免费，私家车不能下海滩）</td><td>10min</td></tr><tr><td>2</td><td>步行下海：约 750–800m，水泥路 350m＋沙滩 400m，单程 12 分钟左右</td><td>15min</td></tr><tr><td>3</td><td>沿沙滩走到洞口拍照，注意涨潮（潮大时洞口进不去）</td><td>20min</td></tr><tr><td>4</td><td>返程可坐村民沙滩车／摆渡车，20–30 元往返、单程约 10 元，坡陡自己爬很费劲</td><td>10min</td></tr></table>
+
+<div class="notes"><div class="note orange"><b>避坑：</b>桥头拉客的沙滩车报价不统一，先讲价再上车，记得留师傅电话让他来接</div><div class="note"><b>实用：</b>硬化路尽头有补给点和 1 元自助冲脚（1 元／人），玩完冲干净再上车</div><div class="note orange"><b>避坑：</b>沙滩车和步行的人共用一条窄路，车快，注意让路；穿运动鞋，别穿拖鞋</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7707440681652308579" target="_blank" rel="noopener">抖音·燕子洞步行下海全流程</a> · <a href="https://www.iesdouyin.com/share/video/7669405507753915883" target="_blank" rel="noopener">抖音·沙滩车 30 元往返懒人版</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D2</span><h3>亚龙湾</h3></div>
+<p class="lead">全程沙质最好、最适合下水的一片。沙滩约 2 公里长，找对停车和入口、再选对方向，20 分钟就能站到树荫下的好位置。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「百花谷停车场」（地下，5–6 元／时，新能源可充电）；出口正对面就是公共入海通道<button class="navbtn" data-nav="亚龙湾">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>停百花谷停车场（地下、离海 500–600m，5–6 元／时），从出口走到马路对面就是公共入海通道</td><td>10min</td></tr><tr><td>2</td><td>沿通道往里走，看见海底捞继续往前；下台阶后往右，是一大片大叶榄仁树树荫，最凉、最适合放包</td><td>10min</td></tr><tr><td>3</td><td>下水 40–50 分钟，只在浮球泳区内，四人轮流看包</td><td>50min</td></tr><tr><td>4</td><td>通道口冲淋换衣，把沙子清干净再上车</td><td>30min</td></tr></table>
+<img class="spot-img" src="assets/images/yalongwan.jpg" alt="亚龙湾" loading="lazy"><p class="imgcap">亚龙湾：全程沙质最好、最适合下水的一片</p>
+<div class="notes"><div class="note"><b>时段：</b>公共海滩可下海 8:00–18:00，18:00 后只建议岸上走；我们 14:05 到正好在时段内</div><div class="note"><b>方向：</b>下台阶后一定往右走树荫，往左走是空沙滩、晒且没遮挡；沙滩两头都是酒店段，别往远处走</div><div class="note"><b>省钱：</b>也可停「凯莱仙人掌度假酒店」东北门外那片免费场，走 300–400m 台阶下去，台阶陡、拎东西不方便</div><div class="note orange"><b>避坑：</b>别把贵重物品留在沙滩上；下午紫外线最强，防晒要补；自带沙滩垫比租伞省</div><div class="note"><b>价格：</b>4 元／时、35 元／天封顶说的是亚龙湾景区停车场，不是百花谷和上面那处免费场</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7706858340027171961" target="_blank" rel="noopener">抖音·百花谷停车＋公共入海通道实拍</a> · <a href="https://www.iesdouyin.com/share/video/7204801496284712203" target="_blank" rel="noopener">抖音·仙人掌酒店旁免费停车玩水</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D2</span><h3>鹿回头</h3></div>
+<p class="lead">免费 4A 景区，公众号实名预约就能进。观光车送到半山，再走约 800 米环形步道才到北亭观景台——正对三亚湾和凤凰岛，日落和亮灯后的蓝调时刻最好看。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「鹿回头风景区」；园区停车位淡季常免费，门口买观光车往返 28 元／人<button class="navbtn" data-nav="鹿回头">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>公众号实名预约（免费，不买门票），到门口刷身份证进</td><td>出发前</td></tr><tr><td>2</td><td>门口买观光车往返 28（单程 14）；走上去要 30 分钟以上且一路陡坡，别省这钱</td><td>10min</td></tr><tr><td>3</td><td>车停半山，再沿步道走约 800m 到北亭观景台（凤凰岛正对）；鳳其凰在观光车终点，先看要不要排队</td><td>15min</td></tr><tr><td>4</td><td>17:50 前站定观景台：日落到 18:00 前这十几分钟人会突然涌上来，好机位提前占</td><td>20min</td></tr><tr><td>5</td><td>日落后 5–10 分钟拍城市亮灯（蓝调），然后立刻去排队坐车下山</td><td>15min</td></tr></table>
+<img class="spot-img" src="assets/images/luhuitou.jpg" alt="鹿回头" loading="lazy"><p class="imgcap">鹿回头山顶俯瞰三亚湾与凤凰岛</p>
+<div class="notes"><div class="note"><b>机位：</b>北亭观景台正面拍凤凰岛＋三亚湾；鹿回头雕塑侧面剪影；半山步道回看台人最少</div><div class="note orange"><b>避坑：</b>景区免费，门口「低价套票／带路免排队／VIP 抄近道」都是智商税；山上猴子会挠人，别喂别靠近</div><div class="note"><b>时间：</b>我们 D2 只给 40 分钟，鳳其凰只能快速喝一杯或打包；想坐庭院慢慢喝，就得把帆船港那站砍掉</div><div class="note"><b>体力：</b>下观光车后还有 800m 步道，穿好走的鞋；山顶风大带薄外套，蚊虫多带驱蚊</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7471139784036076857" target="_blank" rel="noopener">抖音·17:00 上山等日落实拍</a> · <a href="https://www.iesdouyin.com/share/video/7700434467676014201" target="_blank" rel="noopener">抖音·免费预约＋观光车 28 全攻略</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D2</span><h3>石梅湾·日月湾</h3></div>
+<p class="lead">D2 中午路过式的两片海：石梅湾看青皮林和长滩，日月湾看冲浪的人顺便吃午饭。这一档不下水、不冲浪，时间不够。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「石梅湾」或「日月湾」；湾内停车按次，周末日月湾容易堵<button class="navbtn" data-nav="石梅湾·日月湾">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>11:30 到石梅湾：湾内停车按次，先下车看一眼各家排队情况</td><td>5min</td></tr><tr><td>2</td><td>11:30–12:30 午饭窗口：三个选项挑一个（见「选项」），吃多少点多少</td><td>60min</td></tr><tr><td>3</td><td>12:30 出门就是长滩：青皮林＋六公里白沙滩，往人少的尽头走</td><td>15min</td></tr><tr><td>4</td><td>12:45 开去日月湾：两地相距约 10km，走滨海路</td><td>20min</td></tr><tr><td>5</td><td>13:05 日月湾看冲浪的人，只拍照不下水（压到 20 分钟，后面亚龙湾等着）</td><td>20min</td></tr><tr><td>6</td><td>13:25 出发去亚龙湾，走 G98 陵水—三亚段</td><td>78min</td></tr></table>
+
+<div class="notes"><div class="note"><b>选项：</b>① 石梅湾虎婆香草鸭（石梅湾店）：整鸭下汤锅，现煮等 15 分钟，四人一只鸭＋清炒四角豆＋鸭汤泡饭，人均 60–80 ｜② 日月湾冲浪店简餐：30–50／人，省 25 分钟，出品一般 ｜③ 兴隆镇后安粉：13 元／碗，猪油汤头加黄灯笼椒，但要绕 10km、多 30 分钟</div><div class="note"><b>到店再定：</b>不用提前锁店：11:30 到了看排队再选，时间窗都是 60 分钟；只有选 ③ 才需要提前决定，因为要绕路</div><div class="note"><b>取舍：</b>这里不安排下水：D2 下午的水留给亚龙湾，那里的沙和设施都好得多</div><div class="note"><b>区别：</b>两个湾不是同一处：石梅湾在东澳镇一带、青皮林＋五星酒店群，人少安静；日月湾再往南约 10km，对着外海的冲浪区长滩，年轻、店多、浪大</div><div class="note orange"><b>避坑：</b>日月湾周末车多、停车位紧；别把车停在路边弯道</div></div>
+
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D2</span><h3>太阳湾·帆船港</h3></div>
+<p class="lead">D2 下午路上两站：一段号称三亚最美的沿海公路，一个免费的游艇码头。加起来不到 1 小时，性价比很高。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「太阳湾柏悦酒店」（别开进酒店）；公路尽头右侧停车场 5 元／时<button class="navbtn" data-nav="太阳湾·帆船港">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>15:35 走太阳湾路：单行盘山，一路都是海景，副驾把手机准备好录像</td><td>17min</td></tr><tr><td>2</td><td>15:52 车停公路尽头右侧停车场（5 元／时）；左侧就是下海通道，走 3–4 分钟到沙滩，也有 1 元摆渡车</td><td>35min</td></tr><tr><td>3</td><td>沙滩分两段：左边礁石区是打卡点（注意脚下），右边通向酒店；酒店内部不让进，在边上拍就行</td><td>—</td></tr><tr><td>4</td><td>返程到公路最顶端的观景台拍全景，视野最开阔；然后 16:30 出发去帆船港</td><td>—</td></tr><tr><td>5</td><td>16:59 半山半岛帆船港：游艇码头免费拍照，赶时间可以跳过</td><td>18min</td></tr></table>
+
+<div class="notes"><div class="note"><b>机位：</b>公路最顶端观景台＝全景最佳位；返程单行下山，别错过右侧机位</div><div class="note orange"><b>避坑：</b>浪大不下水，礁石区湿滑；酒店保安会拦，别硬闯大堂</div><div class="note"><b>省钱：</b>停车场 5 元／时；帆船港本身免费，只有游艇出海要钱</div></div>
+
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D2</span><h3>亿恒夜市</h3></div>
+<p class="lead">三亚本地人去的夜市，不是游客夜市。认准海润路 22 号、火车头旁边那个「亿恒」，B 区吃、A 区逛。</p>
+<details open><summary>导航 / 吃什么 / 避坑</summary>
+<div class="navline"><b>导航：</b>「亿恒夜市」海润路 22 号（火车头旁）；门口停车按次<button class="navbtn" data-nav="亿恒夜市">一键导航</button></div>
+
+<table class="dish"><tr><th>必点</th><th>为什么点</th><th>参考价</th></tr><tr><td>斑斓椰丝卷</td><td>现卷椰丝＋斑斓皮，糯叽叽，本地做了十年的老摊，女生小孩都爱</td><td>8–15／份</td></tr><tr><td>海南粉／肠粉</td><td>夜市里少见的本地粉类，肠粉皮薄、酱汁足</td><td>10–20</td></tr><tr><td>潮膳砂锅粥</td><td>海鲜砂锅粥，料给得足，四个人点一锅刚好</td><td>60–120／锅</td></tr><tr><td>烤鱿鱼大串／臭豆腐</td><td>边走边吃那一类，挑排队短的摊先买</td><td>10–25</td></tr><tr><td>清补凉／椰子冻</td><td>收尾甜品，椰奶版比糖水版解暑</td><td>12–20</td></tr></table>
+
+<div class="notes"><div class="note"><b>其他选项：</b>不在这儿吃也行：小海豚海鲜广场（三亚湾路 88 号，酒店旁，自选池＋一锅两吃，人均 60–120）｜火车头万人海鲜广场（称重加工 8–20 元／斤，要 1.5 小时）｜椰梦长廊椰梦回味／椰小鲜（糟粕醋＋椰子鸡双拼，双人 100 多，看海出片）</div><div class="note"><b>位置：</b>海润路 22 号、火车头旁；B 区美食、A 区衣服文创，别被导航带到别的夜市</div><div class="note"><b>价格：</b>多数明码标价；按斤的海鲜摊先问总价再称</div><div class="note"><b>时间：</b>18:00 后陆续出摊，19:30–21:30 最热闹；我们 19:35 到正好</div><div class="note"><b>分量：</b>四个人别一人买一份，主食点一锅＋两三样小吃就够了</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7691599733358070457" target="_blank" rel="noopener">抖音·亿恒夜市不踩雷攻略（B 区吃什么）</a> · <a href="https://www.iesdouyin.com/share/video/7632148065612245605" target="_blank" rel="noopener">抖音·斑斓椰丝卷老摊实拍</a></p>
+</details></div></div>
+</details>
+
+<details class="daytl spots" id="spotday3">
+<summary class="gh"><span class="gnum">D3</span><span class="gcol"><b>12/01 周二 · 4 个点</b><span class="gprev">蜈支洲岛 · 南山文化旅游区 · 第一市场夜市 · 椰梦长廊</span></span><span class="gtg"></span></summary>
+<div class="dwrap">
+<div class="spot">
+<div class="spot-head"><span class="badge D">D3</span><h3>蜈支洲岛</h3></div>
+<p class="lead">三亚水质最好的一座岛。六站观光车就是它的全部玩法，顺序和节奏决定这一上午值不值；这一版不玩水上项目，时间留给下午的南山。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「蜈支洲岛 3 号停车场」（游客中心对面）；停车 8 元<button class="navbtn" data-nav="蜈支洲岛">一键导航</button></div>
+<div class="sketch"><svg viewBox="0 0 860 300" role="img" aria-label="蜈支洲岛六站顺序示意">
+<rect x="0" y="0" width="860" height="300" fill="#F5F9FC"/>
+<text x="24" y="28" font-size="13" fill="#18334B" font-weight="700">蜈支洲岛环岛观光车 · 六站顺序（只有「豪华电瓶车」六站都能下）</text>
+<text x="24" y="48" font-size="11" fill="#637789">08:30 首班船 → 08:50 上岛先买观光车票 → 09:00 上车 → 12:40 回码头排队下岛</text>
+<rect x="40" y="160" width="770" height="4" rx="2" fill="#DFEAF1"/>
+<path d="M790 162 L806 162" stroke="#0F7DA7" stroke-width="2" marker-end="url(#wzar)"/>
+<defs><marker id="wzar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0F7DA7"/></marker></defs>
+<text x="30" y="196" font-size="10" fill="#637789">码头</text>
+<circle cx="90" cy="162" r="11" fill="#0F7DA7"/><text x="86" y="166" font-size="11" fill="#fff">1</text>
+<circle cx="210" cy="162" r="11" fill="#0F7DA7"/><text x="206" y="166" font-size="11" fill="#fff">2</text>
+<circle cx="330" cy="162" r="11" fill="#C9D8E2"/><text x="326" y="166" font-size="11" fill="#fff">3</text>
+<circle cx="450" cy="162" r="11" fill="#0F7DA7"/><text x="446" y="166" font-size="11" fill="#fff">4</text>
+<circle cx="570" cy="162" r="11" fill="#C9D8E2"/><text x="566" y="166" font-size="11" fill="#fff">5</text>
+<circle cx="690" cy="162" r="11" fill="#0F7DA7"/><text x="686" y="166" font-size="11" fill="#fff">6</text>
+<text x="60" y="132" font-size="11.5" fill="#18334B">海洋之星</text>
+<text x="186" y="132" font-size="11.5" fill="#18334B">观日岩</text>
+<text x="306" y="132" font-size="11.5" fill="#18334B">情人谷</text>
+<text x="426" y="132" font-size="11.5" fill="#18334B">情人岛</text>
+<text x="552" y="132" font-size="11.5" fill="#18334B">茶馆</text>
+<text x="660" y="132" font-size="11.5" fill="#18334B">私人订制</text>
+<text x="72" y="196" font-size="10" fill="#637789">20min</text>
+<text x="186" y="196" font-size="10" fill="#637789">10min</text>
+<text x="306" y="196" font-size="10" fill="#637789">可跳</text>
+<text x="426" y="196" font-size="10" fill="#637789">30min</text>
+<text x="552" y="196" font-size="10" fill="#637789">可跳</text>
+<text x="660" y="196" font-size="10" fill="#637789">30min</text>
+<rect x="52" y="206" width="76" height="20" rx="10" fill="#FFF7ED"/><text x="60" y="220" font-size="9.5" fill="#E57554">必下·最出片</text>
+<rect x="172" y="206" width="64" height="20" rx="10" fill="#DFEAF1"/><text x="184" y="220" font-size="9.5" fill="#18334B">快过就行</text>
+<rect x="292" y="206" width="72" height="20" rx="10" fill="#E8F1F5"/><text x="302" y="220" font-size="9.5" fill="#637789">带娃才下</text>
+<rect x="412" y="206" width="76" height="20" rx="10" fill="#FFF7ED"/><text x="420" y="220" font-size="9.5" fill="#E57554">必下·不下水</text>
+<rect x="532" y="206" width="72" height="20" rx="10" fill="#E8F1F5"/><text x="544" y="220" font-size="9.5" fill="#637789">歇脚用</text>
+<rect x="652" y="206" width="72" height="20" rx="10" fill="#FFF7ED"/><text x="662" y="220" font-size="9.5" fill="#E57554">收尾必看</text>
+<text x="24" y="264" font-size="10.5" fill="#637789">第 1、2 站之间是悬崖，没有步行路，只能坐车；每站拍完走回站牌等下一班（一班 5–10 分钟）。</text>
+<text x="24" y="282" font-size="10.5" fill="#637789">第 3 站（情人谷）和第 5 站（茶馆）人少意思不大，赶时间直接跳，把时间留给 1、4、6。</text>
+</svg></div>
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>提前买门船票＋「豪华电瓶车」档——只有这一档六站都能下车，普通票中途不能下</td><td>出发前</td></tr><tr><td>2</td><td>08:30 首班船上岛（20 分钟一班，船很晃，晕船的提前吃药）；上岛第一件事排队买／取观光车票，顺手问末班返程船</td><td>35min</td></tr><tr><td>3</td><td>第 1 站 海洋之星：悬崖观海亭、蓝色栈道、彩色大网兜、网红椰子牌，全岛最出片的一站</td><td>20min</td></tr><tr><td>4</td><td>第 2 站 观日岩快过（海拔最高、有悬崖咖啡，白天风景一般）；第 3 站 情人谷（雨林萌宠）赶时间直接跳</td><td>10min</td></tr><tr><td>5</td><td>第 4 站 情人岛：果冻海＋白沙滩地标，礁石多、别下水踩；秋千往电瓶车行驶方向走几十米，人少又有树荫</td><td>30min</td></tr><tr><td>6</td><td>第 5 站 茶馆可跳，第 6 站 私人订制收尾（椰林白沙、躺椅、电影取景地）；12:40 回码头排队下岛</td><td>40min</td></tr></table>
+<img class="spot-img" src="assets/images/wuzhizhou.jpg" alt="蜈支洲岛" loading="lazy"><p class="imgcap">蜈支洲岛码头与白沙滩（航拍）</p>
+<div class="notes"><div class="note"><b>顺序：</b>2、3 站之间是悬崖峭壁，没有步行路，只能坐车；每站拍完走回站牌等下一班，5–10 分钟一班，不用抢</div><div class="note"><b>站名：</b>六站有两套叫法：第 3 站有的帖写「情人谷」、有的写「雨林萌宠乐园」，第 5 站「茶馆」也叫「海南名小吃」，现场按指示牌走</div><div class="note orange"><b>避坑：</b>观光车 11:00–16:00 最挤；我们 08:30 首班上去正好错峰，争取 10 点前刷完 1、2 站</div><div class="note orange"><b>避坑：</b>岛上餐饮贵、选择少，午饭别留在岛上；13:00 下岛去后海村吃海鲜粉 25–35 元一碗</div><div class="note"><b>价格：</b>有 2026-11-17 的单源帖写「双人 255 含门船票＋全程电瓶车」，与我们按 282／人估差得多，买票以页面价为准</div><div class="note"><b>备选：</b>下雨或体力不支走 B 案：留岛玩水、不去南山，只买门船票</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7695608053697235686" target="_blank" rel="noopener">抖音·六站顺序别弄反（逐站讲取舍）</a> · <a href="https://www.iesdouyin.com/share/video/7643660674208204401" target="_blank" rel="noopener">抖音·豪华电瓶车六站都能下</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D3</span><h3>南山文化旅游区</h3></div>
+<p class="lead">下午这一档只做两件事：南海观音和南山寺。园区太大，全靠 30 元小火车接驳——但顺序排错，就得在观音站多排一小时队。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「南山文化旅游区」；景区停车场 8 元<button class="navbtn" data-nav="南山文化旅游区">一键导航</button></div>
+<div class="sketch"><svg viewBox="0 0 860 320" role="img" aria-label="南山游览车顺序与「先跳过观音站」技巧">
+<rect x="0" y="0" width="860" height="320" fill="#F5F9FC"/>
+<defs><marker id="nsr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E57554"/></marker>
+<marker id="nsb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0F7DA7"/></marker></defs>
+<text x="24" y="28" font-size="13" fill="#18334B" font-weight="700">南山小火车 · 单线循环（每站只上下一次，回头就得多排一小时）</text>
+<text x="24" y="48" font-size="11" fill="#637789">15:00 入园 → 先跳过 ①观音站 → ②三十三观音堂 → ③南山寺 → 回头下 ① → 步行出园</text>
+<rect x="40" y="150" width="740" height="4" rx="2" fill="#DFEAF1"/>
+<path d="M780 152 L796 152" stroke="#0F7DA7" stroke-width="2" marker-end="url(#nsb)"/>
+<text x="40" y="186" font-size="10" fill="#637789">不二法门</text>
+<circle cx="150" cy="152" r="12" fill="#E57554"/><text x="146" y="156" font-size="11" fill="#fff">1</text>
+<circle cx="330" cy="152" r="12" fill="#0F7DA7"/><text x="326" y="156" font-size="11" fill="#fff">2</text>
+<circle cx="510" cy="152" r="12" fill="#0F7DA7"/><text x="506" y="156" font-size="11" fill="#fff">3</text>
+<circle cx="680" cy="152" r="12" fill="#C9D8E2"/><text x="676" y="156" font-size="11" fill="#fff">4</text>
+<text x="112" y="124" font-size="11.5" fill="#18334B">南海观音</text>
+<text x="288" y="124" font-size="11.5" fill="#18334B">三十三观音堂</text>
+<text x="486" y="124" font-size="11.5" fill="#18334B">南山寺</text>
+<text x="660" y="124" font-size="11.5" fill="#18334B">长寿谷</text>
+<rect x="100" y="196" width="96" height="20" rx="10" fill="#FFF7ED"/><text x="108" y="210" font-size="9.5" fill="#E57554">先别下车！</text>
+<rect x="288" y="196" width="84" height="20" rx="10" fill="#DFEAF1"/><text x="296" y="210" font-size="9.5" fill="#18334B">观音堂＋财神殿</text>
+<rect x="470" y="196" width="80" height="20" rx="10" fill="#DFEAF1"/><text x="486" y="210" font-size="9.5" fill="#18334B">远景最佳机位</text>
+<rect x="652" y="196" width="56" height="20" rx="10" fill="#E8F1F5"/><text x="660" y="210" font-size="9.5" fill="#637789">可跳</text>
+<path d="M660 232 L200 232 Q170 232 165 206" stroke="#E57554" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#nsr)" opacity=".9"/>
+<text x="286" y="252" font-size="10" fill="#E57554">看完 ②③ 再回头下 ①：这一站的上下额度还没用掉，回程人已经走了一半</text>
+<text x="24" y="286" font-size="10.5" fill="#637789">观音站下车后要绕像一周＋排队上平台，40 分钟起；只去观音可以不买 30 元车，走 400–500m 就到。</text>
+</svg></div>
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>网上买下午场票（13:00–17:00 检票），129＋游览车 30（也可现场扫码买）</td><td>出发前</td></tr><tr><td>2</td><td>15:00 入园走不二法门；进园先问小火车末班和闭园时间，再上车</td><td>15min</td></tr><tr><td>3</td><td>第 1 站「南海观音」先别下——这一站全天人最多，下了再想上车要排一小时；坐过去再说</td><td>—</td></tr><tr><td>4</td><td>第 2 站「三十三观音堂」下：观音堂、南山别院、龙五爷财神殿挨在一起，一站全逛，可免费抄经、领财神卡</td><td>25min</td></tr><tr><td>5</td><td>第 3 站「南山寺」下：红墙金瓦＋门前观海平台远眺海上观音，是拍全景最好的机位；椰林大道也别错过</td><td>30min</td></tr><tr><td>6</td><td>第 4 站长寿谷可跳；车绕回第 1 站「南海观音」这时再下（这一站的上下额度还没用），绕像一周、上平台抱佛脚</td><td>40min</td></tr><tr><td>7</td><td>从观音走回大门约 400–500m 出园，赶 18:00 椰梦长廊</td><td>10min</td></tr></table>
+<img class="spot-img" src="assets/images/nanshan.jpg" alt="南山文化旅游区" loading="lazy"><p class="imgcap">南山海上观音（108 米，三面立像）</p>
+<div class="notes"><div class="note orange"><b>停车：</b>P2 到大门 2.8km，坐免费大巴接驳；旺季会管制不让往里开，停错了来回多走 2 公里</div><div class="note"><b>顺序：</b>小火车单线循环、每站只上下一次；「先跳过观音站、最后回头下」是本地向导的标准解法，能省下一小时排队</div><div class="note"><b>时间：</b>15:30 是硬线；观音站正常要 2 小时，我们压到 40 分钟，只做绕像＋上平台</div><div class="note"><b>省钱：</b>如果只去南海观音、不进南山寺，30 元车可以不买，走 400–500m 直接到</div><div class="note orange"><b>避坑：</b>游览车末班有 17:00 与 18:40 两种说法，进园先问；没车要多走 40 分钟</div><div class="note"><b>着装：</b>寺内不要穿背心短裤；海边晒，帽子和水随身</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7675588063007580901" target="_blank" rel="noopener">抖音·先跳观音站再回头的顺序技巧</a> · <a href="https://www.iesdouyin.com/share/video/7613307137804062002" target="_blank" rel="noopener">抖音·小火车全部站点实拍</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D3</span><h3>第一市场夜市</h3></div>
+<p class="lead">三亚最老的海鲜市场＋夜市，买完找店加工。四个人吃海鲜性价比高，但加工费是最大的坑。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「三亚第一市场」；附近车位紧，停国购广场再步行<button class="navbtn" data-nav="第一市场夜市">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>市场里挑海鲜，认准带孔的「诚信框」沥干水再上秤，买完自己复秤</td><td>30min</td></tr><tr><td>2</td><td>找加工店前先问总价：按斤还是按做法、含不含配菜，谈拢再交货</td><td>15min</td></tr><tr><td>3</td><td>等菜时逛夜市，买炒冰、清补凉</td><td>30min</td></tr><tr><td>4</td><td>吃完买水果，莲雾、释迦、芒果可帮切、能快递</td><td>20min</td></tr></table>
+<img class="spot-img" src="assets/images/diyishichang.jpg" alt="第一市场夜市" loading="lazy"><p class="imgcap">三亚第一市场夜市：先挑海鲜，再找店加工</p>
+<div class="notes"><div class="note orange"><b>避坑：</b>2026-11-25 有帖实拍：海鲜 880、加工费 549——加工费能接近海鲜价，一定先问总价再下单</div><div class="note orange"><b>避坑：</b>一路跟着你的「代购」别跟，自己挑最稳；厨房能不能看、有没有监控，进店先确认</div><div class="note"><b>价格：</b>四人一桌海鲜＋加工，按 400–700 元准备；点菜前把总价写在单子上</div></div>
+<p class="vidline">实景参考：<a href="https://www.iesdouyin.com/share/video/7690034011195837730" target="_blank" rel="noopener">抖音·第一市场实地探访（优缺点＋避坑）</a> · <a href="https://www.iesdouyin.com/share/video/7712106575280732795" target="_blank" rel="noopener">抖音·加工费 549 实拍提醒</a></p>
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D3</span><h3>椰梦长廊</h3></div>
+<p class="lead">三亚湾整条滨海带状公园，日落时椰林剪影最好看。这一版安排了两遍：D2 傍晚在酒店对面走一段，D3 从南山回来再赶一场。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「三亚湾 5 号停车场」或「15 号新能源停车场」看日落（5 号燃油车进不去）；只拍椰林导「16 号停车场」<button class="navbtn" data-nav="椰梦长廊">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>把车停在椰林段，走到沙滩边</td><td>5min</td></tr><tr><td>2</td><td>日落前后 20 分钟拍剪影，人往西边走背景更干净</td><td>20min</td></tr><tr><td>3</td><td>回车上，去第一市场</td><td>—</td></tr></table>
+
+<div class="notes"><div class="note"><b>时间：</b>11 月底日落约 18:00，17:50 到场就够</div><div class="note orange"><b>停车：</b>22 公里、31 个停车场，一定按编号导；5 号／15 号看日落，16 号「小加州」椰林曾有暂停营业，去之前看一眼</div><div class="note orange"><b>避坑：</b>长廊很长，别贪走；选酒店对面或第一市场附近这两段就够</div></div>
+
+</details></div></div>
+</details>
+
+<details class="daytl spots" id="spotday4">
+<summary class="gh"><span class="gnum">D4</span><span class="gcol"><b>12/02 周三 · 2 个点</b><span class="gprev">万绿园 · 美兰机场还车</span></span><span class="gtg"></span></summary>
+<div class="dwrap">
+<div class="spot">
+<div class="spot-head"><span class="badge D">D4</span><h3>万绿园</h3></div>
+<p class="lead">海口市区最大的一片滨海草坪，回程路上顺路停 15 分钟。这一站只拍椰林和海，不进园深处。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「万绿园（东门）」；西门／南门都有停车场，几元一次<button class="navbtn" data-nav="万绿园">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>从东门进，沿椰林道走 2 分钟到海边草坪</td><td>5min</td></tr><tr><td>2</td><td>拍椰林＋海口湾，人多就往北侧人少的地方挪</td><td>10min</td></tr><tr><td>3</td><td>回车上，赶 11:50 出发去机场</td><td>—</td></tr></table>
+
+<div class="notes"><div class="note"><b>时间：</b>10:45 到、11:05 走，只给 15 分钟；进园太深会挤掉午饭</div><div class="note orange"><b>避坑：</b>这里是市区公园、不是景点，别期待成片椰林海景；当作下车活动腿</div></div>
+
+</details></div>
+<div class="spot">
+<div class="spot-head"><span class="badge D">D4</span><h3>美兰机场还车</h3></div>
+<p class="lead">还车是全程最后一道手续，顺序错了会在柜台前多耗半小时。按这四步走，12:20 到、12:45 能进航站楼。</p>
+<details open><summary>导航 / 分步玩法 / 避坑</summary>
+<div class="navline"><b>导航：</b>「美兰机场还车点」；进机场前先把油加满，找机场附近的加油站<button class="navbtn" data-nav="美兰机场还车">一键导航</button></div>
+
+<table><tr><th>步骤</th><th>做什么</th><th>参考时长</th></tr><tr><td>1</td><td>进机场前加满油，拍下油表和加油小票（还车查油量用）</td><td>15min</td></tr><tr><td>2</td><td>开到还车专用区，停在工作人员指定位置</td><td>5min</td></tr><tr><td>3</td><td>绕车拍四角＋车顶＋油表＋里程数，四人一起看一遍有没有新划痕</td><td>10min</td></tr><tr><td>4</td><td>交钥匙、签验车单，拿回押金凭证；再坐摆渡或步行去 T2</td><td>15min</td></tr></table>
+
+<div class="notes"><div class="note orange"><b>避坑：</b>验车单上一定要写「无新增损伤」；有争议当场拍照，别先签字</div><div class="note orange"><b>避坑：</b>还车点与航站楼不是同一栋，留 15 分钟摆渡；20:15 的航班 17:30 才开柜台</div><div class="note"><b>加油：</b>加满到跳枪即可，别多加；把小票和还车单一起拍照存手机</div></div>
+
+</details></div></div>
+</details>
+
+<span class="sec-tag">BACKUP</span>
+<h2 class="sec" id="backup">备选方案（触发条件）</h2>
+<div class="card"><table>
+<tr><th>触发</th><th>改走</th><th>怎么排</th><th>注意</th></tr><tr><td>D3 下雨／体力不支</td><td><b>留岛玩水，不去南山</b></td><td>门船票＋岛上项目；16:00 离岛，18:30 椰梦长廊，19:30 第一市场</td><td>只买门船票，不买南山票</td></tr><tr><td>蜈支洲停航</td><td><b>改亚龙湾＋鹿回头</b></td><td>上午亚龙湾泡海，下午鹿回头＋鳳其凰，晚上第一市场</td><td>船班看天，出发前打景区电话</td></tr><tr><td>铜鼓岭封山／风大</td><td><b>直接去昌辉</b></td><td>跳过铜鼓岭，17:00 前到文城，多出的时间去博鳌海的故事</td><td>门票别提前买，现场再看</td></tr><tr><td>云洞约不到</td><td><b>只拍外景</b></td><td>海边栈道照旧，世纪大桥机位不受影响</td><td>—</td></tr><tr><td>南山来不及（15:30 后到）</td><td><b>改走椰梦长廊＋第一市场</b></td><td>南山票退改按平台规则，当天别硬赶</td><td>15:30 是硬线</td></tr><tr><td>D4 高速堵</td><td><b>提前到 09:30 出发</b></td><td>砍掉万绿园，直接回海口吃午饭再还车</td><td>12:20 还车是硬线</td></tr>
+</table></div>
+
+<span class="sec-tag">BUDGET</span>
+<h2 class="sec" id="budget">预算：四人四天三晚（估算） <span class="tag">含 10–15% 机动</span></h2>
+<p class="sec-desc">门票按 4 人、住宿按 2 间房、租车油费停车按车算。净额 8,600–11,700 元／四人，加 10–15% 机动后约 <b>9,500–13,500 元</b>，人均 2,370–3,370（不含机票）。</p>
+<div class="card"><table class="bud">
+<tr><th>类别</th><th>项目</th><th>单价／口径</th><th>小计（四人）</th><th>备注</th></tr><tr><td>交通</td><td>租车＋不计免赔</td><td>紧凑型 SUV 4 天 600–900；不计免赔 50–80／天</td><td class="num">800–1,200</td><td>已租好；四人四箱确认后备箱</td></tr><tr><td>交通</td><td>油费</td><td>约 900km，8L/100km，92# 约 8 元／L</td><td class="num">600–700</td><td>四人加行李，油耗略高</td></tr><tr><td>交通</td><td>停车</td><td>按车不按人；收费六处：亚龙湾 35、鹿回头 40、蜈支洲 8、南山 8、云洞 5、椰梦 10</td><td class="num">110–160</td><td>其余免费</td></tr><tr><td>住宿</td><td>伽澜海景 2 间</td><td>11/29 一晚</td><td class="num">800–1,200</td><td>按此档计</td></tr><tr><td>住宿</td><td>voco 三亚湾 2 间</td><td>11/30 一晚</td><td class="num">1,000–1,600</td><td>仅 11/30 一晚</td></tr><tr><td>住宿</td><td>第三晚 2 间</td><td>12/01 一晚，位置待定</td><td class="num">1,000–1,800</td><td>未定</td></tr><tr><td>门票</td><td>蜈支洲 ×4</td><td>门船票 144 上下＋观光车 138</td><td class="num">1,128</td><td>按 282／人估</td></tr><tr><td>门票</td><td>南山 ×4</td><td>129＋游览车 30</td><td class="num">636</td><td>下午场</td></tr><tr><td>门票</td><td>铜鼓岭 ×4</td><td>门票＋车 75</td><td class="num">300</td><td>缆车另计则更高</td></tr><tr><td>餐饮</td><td>16 顿 ×4 人</td><td>按餐食表人均价位</td><td class="num">1,800–2,400</td><td>含夜宵，不含酒</td></tr><tr><td>其他</td><td>杂项</td><td>水果、伴手礼、寄存、临时打车</td><td class="num">400–600</td><td>—</td></tr>
+<tr><td colspan="3"><b>合计（不含机票）</b></td><td class="num">8,600–11,700</td><td>人均 2,150–2,930</td></tr>
+<tr><td colspan="3"><b>加机动 10–15%</b></td><td class="num">9,500–13,500</td><td>机票价格待填</td></tr>
+</table></div>
+
+<span class="sec-tag">PACK</span>
+<h2 class="sec" id="pack">携带清单 <span class="tag">勾选会记住</span></h2>
+<details><summary>展开：证件／驾驶／海边／药品／电子</summary><div class="inner">
+<div class="card"><table>
+<tr><th>类别</th><th>物品</th><th>状态</th></tr>
+<tr><td>证件</td><td>护照、驾照原件＋翻译件、租车预订单</td><td><input type="checkbox" class="packbox"></td></tr>
+<tr><td>证件</td><td>身份证（国内段备用）、酒店订单、机票行程单</td><td><input type="checkbox" class="packbox"></td></tr>
+<tr><td>驾驶</td><td>驾照、信用卡（押金预授权）、墨镜</td><td><input type="checkbox" class="packbox"></td></tr>
+<tr><td>海边</td><td>泳衣、拖鞋、速干毛巾、防水袋、浮潜袜</td><td><input type="checkbox" class="packbox"></td></tr>
+<tr><td>海边</td><td>防晒霜 SPF50＋、帽子、薄外套（山顶风大）</td><td><input type="checkbox" class="packbox"></td></tr>
+<tr><td>药品</td><td>晕船药、肠胃药、创可贴、驱蚊</td><td><input type="checkbox" class="packbox"></td></tr>
+<tr><td>电子</td><td>车充、充电宝、相机、存储卡、转换插头</td><td><input type="checkbox" class="packbox"></td></tr>
+<tr><td>其他</td><td>现金 500–1,000 元、折叠购物袋、保温杯</td><td><input type="checkbox" class="packbox"></td></tr>
+</table></div></div></details>
+
+<span class="sec-tag">VIDEOS</span>
+<h2 class="sec" id="videos">玩法视频参考（抖音原帖）</h2>
+<p class="sec-desc">景点类已扫 8 个点位（蜈支洲、南山、鹿回头、亚龙湾、山钦湾、第一市场、骑楼、铜鼓岭），原帖附在对应卡片「实景参考」里；这里只列博鳌夜间这一组，都是单平台帖，按规则标「单源待核」。</p>
+<div class="vidrow"><b>博鳌 · 英子烤海鲜</b> · <a href="https://www.iesdouyin.com/share/video/7702783355108981171" target="_blank" rel="noopener">抖音原帖</a><p>活鲜炭烤，东山街 36 号 <span class="mini">单源待核</span></p></div><div class="vidrow"><b>博鳌 · 鳌聚烧烤</b> · <a href="https://www.iesdouyin.com/share/video/7452800529165471028" target="_blank" rel="noopener">抖音原帖</a><p>海岛森林酒店对面 <span class="mini">单源待核</span></p></div><div class="vidrow"><b>博鳌 · 六姐烤羊腿</b> · <a href="https://www.iesdouyin.com/share/video/7643746642822449131" target="_blank" rel="noopener">抖音原帖</a><p>夜宵备选 <span class="mini">单源待核</span></p></div><div class="vidrow"><b>博鳌 · 众旺烧烤</b> · <a href="https://www.iesdouyin.com/share/video/7159600032474320163" target="_blank" rel="noopener">抖音原帖</a><p>鳌旺街 31 号 <span class="mini">单源待核</span></p></div><div class="vidrow"><b>博鳌 · 酒吧街</b> · <a href="https://www.iesdouyin.com/share/video/7479813015601171724" target="_blank" rel="noopener">抖音原帖</a><p>旧船木酒吧＋海边栈道 <span class="mini">单源待核</span></p></div>
+
+<span class="sec-tag">VERIFY</span>
+<h2 class="sec" id="verify">信息核验（截至 2026-11-26）</h2>
+<div class="card"><table class="ver">
+<tr><th>项目</th><th>结论</th><th>来源</th><th>核验日期</th></tr><tr><td>云洞图书馆</td><td>提前 3 天、上午 10 点放号、每天限 500 人、周一闭馆、入馆 8 岁以上</td><td>海口旅文局官网＋本地宝</td><td>2026-11-28</td></tr><tr><td>铜鼓岭</td><td>16:00 后只能买门票＋缆车、不能纯爬山；17:00 停止检票；门票须提前 1 小时买</td><td>景区公告</td><td>2026-11-18</td></tr><tr><td>姚记辣汤饭</td><td>水巷口 20 号，午市到 14:30，17–20 元／人</td><td>ilohas＋Trip.com</td><td>2026-11-26</td></tr><tr><td>昌辉鸡饭店</td><td>晚市 17:00 开、午市 14:00 收；人均 75</td><td>大众点评＋携程</td><td>2026-11-26</td></tr><tr><td>南山文化旅游区</td><td>旺季 129＋游览车 30；下午场 13:00–17:00 检票；园外接驳 15 元／人（单源）</td><td>南山官网票务</td><td>2026-11-28</td></tr><tr><td>蜈支洲岛</td><td>门船票 144 上下；观光车 60／108／138 三档；网上 282 一价全包；上岛 08:30–16:00、下岛至 18:30</td><td>景区官方票务＋去哪儿</td><td>2026-11-28</td></tr><tr><td>鹿回头</td><td>景区免费、小程序 0 元预约；观光车 28 元／人；08:00–22:30（22:00 停止入园）</td><td>景区官网＋三亚市政府</td><td>2026-11-28</td></tr><tr><td>亿恒夜市</td><td>海润路火车头旁，B 区美食、A 区购物</td><td>抖音实地帖</td><td>2026-11-26</td></tr>
+</table>
+<p class="mini" style="margin-top:8px">出发前约 1 周（11/22 前后）与出发前 1 天（11/28）各再核一次：天气、临时公告、票价与营业时间、预订状态。</p></div>
+</div>
+
+<div class="modal" id="navmodal"><div class="box">
+<h4 id="navtitle">选择地图</h4><p>手机端点开会直接唤起对应 App</p>
+<div class="grid">
+<a id="nav-gaode" href="#">高德地图</a><a id="nav-baidu" href="#">百度地图</a>
+<a id="nav-apple" href="#">苹果地图</a><a id="nav-tencent" href="#">腾讯地图</a>
+</div>
+<p style="margin-top:10px;text-align:center"><a href="#" id="navclose" style="color:#637789;font-size:12.5px">取消</a></p>
+</div></div>
+
+<script src="assets/leaflet.js"></script>
+<script src="assets/map_data.js"></script>
+<script>
+ var SPOTS=[{"n": 1, "name": "海口 · 骑楼老街", "day": 1, "c": [20.0475, 110.3402], "t": "11:00–12:20", "d": "南洋骑楼老街区，中山路一带小吃最集中；午餐就在这吃海南粉＋清补凉"}, {"n": 2, "name": "海口 · 钟楼", "day": 1, "c": [20.044, 110.342], "t": "12:20–12:35", "d": "长堤路上的老钟楼，红砖塔身；从骑楼老街南口走过去 5 分钟，拍完就回车上"}, {"n": 3, "name": "海口 · 云洞图书馆", "day": 1, "c": [20.04, 110.3365], "t": "12:45–13:05", "d": "海边白色曲线建筑，出片；小程序预约限 500 人/天，须提前 7 天预约，周一闭馆。海边栈道是拍世纪大桥最好的机位"}, {"n": 4, "name": "文昌 · 铺前镇", "day": 1, "c": [20.028, 110.583], "t": "13:40–13:55", "d": "只看港口渔船与生蚝摊 5 分钟，再打包一碗糟粕醋当加餐；老街和海口骑楼重复，跳过"}, {"n": 5, "name": "文昌 · 铜鼓岭", "day": 1, "c": [19.634, 111.006], "t": "15:15–16:40", "d": "伏波古道 999 级上山，观景台俯瞰月亮湾；16:00 前入园才允许纯爬山，17:00 停检票"}, {"n": 6, "name": "文昌 · 文城昌辉鸡饭店", "day": 1, "c": [19.613, 110.752], "t": "17:13–18:20", "d": "白切文昌鸡＋鸡油饭＋咸鱼茄子煲；晚市 17:00 才开、午市 14:00 收，出发前打 0898-63287288 问等位；门口路边停车。博鳌镇那顿海鲜排档由这顿顶掉"}, {"n": 7, "name": "琼海 · 博鳌镇（住）", "day": 1, "c": [19.15, 110.58], "t": "19:15 入住", "d": "伽澜海景酒店（鳌庄路 1 号，楼下免费停车，步行 5–7 分钟到海的故事）；19:50 去海的故事，22:00 博鳌镇烧烤夜宵；烟花只在周六 19:30，周日入住看不到"}, {"n": 8, "name": "琼海 · 潭门渔港", "day": 2, "c": [19.26, 110.61], "t": "08:25–09:25", "d": "千年渔港，早市上午最热闹；吃碗海鲜粥或椰子饭当早茶，比景区餐厅实在。玉带滩已砍，省下的 55 分钟给了这一站"}, {"n": 9, "name": "万宁 · 山钦湾燕子洞", "day": 2, "c": [19.05, 110.61], "t": "10:00–10:30", "d": "东线最出片的海蚀洞，礁石＋浪花；下沙滩要走 10 分钟陡坡"}, {"n": 10, "name": "万宁 · 石梅湾／日月湾", "day": 2, "c": [18.67, 110.25], "t": "11:30–12:45", "d": "东线最漂亮一段海岸，青皮林＋冲浪店；午饭在这吃简餐，看海 75 分钟"}, {"n": 11, "name": "三亚 · 亚龙湾", "day": 2, "c": [18.22, 109.64], "t": "14:05–15:35", "d": "三亚最细的白沙滩，公共通道进，冲淋设施齐；这里才是能下水的一片，90 分钟够泡"}, {"n": 12, "name": "三亚 · 太阳湾", "day": 2, "c": [18.205, 109.615], "t": "15:52–16:30", "d": "单行盘山海景公路，尽头的湾水最清、面粉沙；导航柏悦，路到头停车走 3–5 分钟下滩。免费冲脚池两处，冲淋 15 元；浪大不下水"}, {"n": 13, "name": "三亚 · 半山半岛帆船港", "day": 2, "c": [18.214, 109.517], "t": "16:59–17:17", "d": "游艇码头＋帆船桅杆一片，拍 18 分钟就走；就在鹿回头半岛脚下，赶时间可跳过。停车待核"}, {"n": 14, "name": "三亚 · 鹿回头", "day": 2, "c": [18.228, 109.505], "t": "17:25–18:05", "d": "山顶俯瞰三亚湾＋凤凰岛全景，正赶上 18:00 日落；上下山坐电瓶车。山顶鳳其凰 Coffee 是摩洛哥风庭院，点一杯再站观景台"}, {"n": 15, "name": "三亚 · 三亚湾（住）", "day": 2, "c": [18.255, 109.365], "t": "18:25 入住", "d": "voco 三亚湾，三亚湾路 190 号；免费停车＋充电位、押金 500/晚，对面就是沙滩，19:00 出门散步，19:50 亿恒夜市"}, {"n": 16, "name": "三亚 · 蜈支洲岛", "day": 3, "c": [18.305, 109.765], "t": "08:30–12:10", "d": "三亚水质最好的岛，潜水与水上项目主战场；车停码头换船，岛上车进不去，先问清末班船"}, {"n": 17, "name": "三亚 · 南山文化旅游区", "day": 3, "c": [18.2965, 109.2035], "t": "15:00–17:00", "d": "只走南海观音＋南山寺；必须买下午场票（13:00–17:00 检票），15:30 前入园，17:00 闭园；游览车末班 17:00 与 18:40 两种说法，进园先问"}, {"n": 18, "name": "三亚 · 椰梦长廊日落", "day": 3, "c": [18.291, 109.513], "t": "18:00–18:30", "d": "17 公里滨海长廊，看日落最省事的一处；沿线停车 10 元/24h。从南山出园直接开过来，赶到即看"}, {"n": 19, "name": "海口 · 万绿园", "day": 4, "c": [20.0315, 110.304], "t": "10:45–11:00", "d": "滨海大道上的城市椰林草坪，只在东门一段拍 15 分钟；进园太深会挤掉午饭"}, {"n": 20, "name": "海口 · 美兰机场还车", "day": 4, "c": [19.935, 110.458], "t": "12:20 还车", "d": "07:00 从三亚湾出发走 G98 东线高速（陵水—万宁—琼海），10:45 万绿园快闪，11:05 附近午饭，11:50 出发去机场，同店取还无异地费"}];
+ var LEGS={"d1": [[19.9412, 110.4561], [19.9418, 110.4518], [19.9446, 110.4516], [19.9448, 110.4534], [19.9443, 110.4525], [19.944, 110.4518], [19.9435, 110.4518], [19.9433, 110.4524], [19.9432, 110.4538], [19.9432, 110.4558], [19.9432, 110.4608], [19.9435, 110.4617], [19.9438, 110.4616], [19.944, 110.4593], [19.9441, 110.4575], [19.9439, 110.4524], [19.9438, 110.4504], [19.9439, 110.4473], [19.9439, 110.4383], [19.9445, 110.4366], [19.9456, 110.4352], [19.9469, 110.4343], [19.9488, 110.4337], [19.9641, 110.4297], [19.9697, 110.4278], [19.9707, 110.427], [19.9733, 110.4221], [19.9739, 110.4213], [19.9762, 110.4206], [19.9785, 110.4195], [19.9795, 110.4186], [19.9817, 110.4165], [19.9842, 110.415], [19.9874, 110.4144], [19.9918, 110.4138], [19.9922, 110.4139], [19.9925, 110.4136], [19.9923, 110.4132], [19.9927, 110.4096], [19.9934, 110.4066], [19.9948, 110.4044], [19.9986, 110.4013], [20.0011, 110.3995], [20.0042, 110.3977], [20.0068, 110.3971], [20.0088, 110.3973], [20.0121, 110.3973], [20.0165, 110.3971], [20.0172, 110.3971], [20.0179, 110.3971], [20.0191, 110.3971], [20.0205, 110.3971], [20.028, 110.3971], [20.0367, 110.3973], [20.0379, 110.3977], [20.0379, 110.3889], [20.0391, 110.3777], [20.0393, 110.3733], [20.0394, 110.3728], [20.0399, 110.3724], [20.0429, 110.3703], [20.0446, 110.3674], [20.0451, 110.3661], [20.047, 110.3628], [20.0483, 110.3614], [20.0496, 110.36], [20.0501, 110.3591], [20.0504, 110.3583], [20.0506, 110.3576], [20.0509, 110.3561], [20.0509, 110.3553], [20.0507, 110.3545], [20.0501, 110.353], [20.0495, 110.3514], [20.0491, 110.35], [20.0485, 110.3476], [20.0473, 110.3417], [20.0468, 110.3397], [20.0461, 110.3366], [20.045, 110.332], [20.0443, 110.3321], [20.043, 110.3321], [20.0423, 110.3323], [20.041, 110.3326], [20.0408, 110.3328], [20.0406, 110.3332], [20.0403, 110.3335], [20.0385, 110.3351], [20.039, 110.3356], [20.0391, 110.3373], [20.0411, 110.3372], [20.0436, 110.341], [20.0461, 110.3406], [20.0468, 110.3407], [20.0472, 110.3423], [20.0483, 110.347], [20.0487, 110.3488], [20.0491, 110.3505], [20.0496, 110.3518], [20.0502, 110.3535], [20.0507, 110.3547], [20.0508, 110.3553], [20.0507, 110.3564], [20.0505, 110.3574], [20.0503, 110.3583], [20.0498, 110.3594], [20.0494, 110.3601], [20.0481, 110.3614], [20.0468, 110.3628], [20.0456, 110.3647], [20.0447, 110.3668], [20.044, 110.3687], [20.0432, 110.3698], [20.0407, 110.3717], [20.0388, 110.3732], [20.0386, 110.3749], [20.0378, 110.3861], [20.0378, 110.397], [20.0386, 110.3982], [20.0473, 110.4036], [20.0517, 110.4066], [20.051, 110.4082], [20.0468, 110.4139], [20.0408, 110.4197], [20.0375, 110.424], [20.0346, 110.43], [20.0328, 110.4381], [20.0318, 110.4483], [20.0306, 110.4528], [20.0299, 110.4558], [20.0287, 110.461], [20.0244, 110.4696], [20.0221, 110.4739], [20.0171, 110.4834], [20.0119, 110.4934], [20.0091, 110.5037], [20.0089, 110.5101], [20.009, 110.5118], [20.0114, 110.5209], [20.0146, 110.5315], [20.0187, 110.5475], [20.0219, 110.557], [20.0257, 110.5627], [20.0382, 110.5763], [20.0422, 110.5791], [20.0424, 110.5825], [20.0344, 110.5827], [20.0325, 110.581], [20.0292, 110.5798], [20.0289, 110.5807], [20.0324, 110.5811], [20.0344, 110.5827], [20.0424, 110.5825], [20.0422, 110.5791], [20.0395, 110.5767], [20.0316, 110.5705], [20.0226, 110.558], [20.0194, 110.5497], [20.0158, 110.5359], [20.0121, 110.5228], [20.0023, 110.5224], [19.9903, 110.5205], [19.9795, 110.5178], [19.9716, 110.5148], [19.9639, 110.5132], [19.9605, 110.5112], [19.9598, 110.5105], [19.9565, 110.5069], [19.9557, 110.5037], [19.9542, 110.5018], [19.9527, 110.5019], [19.9507, 110.5007], [19.9488, 110.5005], [19.952, 110.5028], [19.9527, 110.5077], [19.95, 110.516], [19.9452, 110.5248], [19.9415, 110.5297], [19.9321, 110.539], [19.9182, 110.5523], [19.9125, 110.5575], [19.9078, 110.5612], [19.8953, 110.5686], [19.8897, 110.5727], [19.8858, 110.5763], [19.8667, 110.597], [19.8623, 110.6021], [19.8554, 110.6124], [19.8515, 110.6181], [19.8469, 110.6233], [19.841, 110.6287], [19.8285, 110.6395], [19.8234, 110.6447], [19.8201, 110.6487], [19.8081, 110.6646], [19.8017, 110.6728], [19.7962, 110.6782], [19.7919, 110.6816], [19.7869, 110.6849], [19.7761, 110.6904], [19.7584, 110.6993], [19.7515, 110.7022], [19.741, 110.7055], [19.7303, 110.7088], [19.7235, 110.7101], [19.7186, 110.7106], [19.7116, 110.7106], [19.7039, 110.7108], [19.6953, 110.7123], [19.6893, 110.7138], [19.6842, 110.7146], [19.6806, 110.7149], [19.6779, 110.7149], [19.6618, 110.7142], [19.6543, 110.7148], [19.6462, 110.7165], [19.629, 110.7204], [19.6243, 110.7221], [19.6207, 110.7245], [19.6151, 110.731], [19.6115, 110.7344], [19.6066, 110.7379], [19.5983, 110.7432], [19.59, 110.7462], [19.5799, 110.7494], [19.5706, 110.7511], [19.564, 110.7517], [19.5615, 110.7513], [19.5624, 110.7508], [19.5627, 110.7509], [19.5631, 110.7516], [19.5645, 110.7561], [19.567, 110.7639], [19.5697, 110.7737], [19.5702, 110.7826], [19.5707, 110.788], [19.5732, 110.8067], [19.5736, 110.8115], [19.5736, 110.8176], [19.5749, 110.8294], [19.577, 110.8369], [19.5814, 110.8463], [19.5836, 110.8519], [19.5847, 110.8584], [19.5845, 110.8651], [19.5841, 110.8705], [19.594, 110.9102], [19.5947, 110.9123], [19.5955, 110.9143], [19.596, 110.915], [19.5971, 110.9168], [19.5985, 110.9185], [19.6001, 110.9199], [19.6018, 110.9212], [19.6022, 110.9214], [19.604, 110.9224], [19.6059, 110.9231], [19.6075, 110.9236], [19.6123, 110.9242], [19.6167, 110.9255], [19.6207, 110.9276], [19.6259, 110.9295], [19.6303, 110.9301], [19.6341, 110.93], [19.6381, 110.9303], [19.6423, 110.9316], [19.6476, 110.9343], [19.6541, 110.9378], [19.6565, 110.9395], [19.6584, 110.9411], [19.6586, 110.9468], [19.6574, 110.9489], [19.6548, 110.9524], [19.6534, 110.9556], [19.6518, 110.9584], [19.6516, 110.9601], [19.6514, 110.9618], [19.6512, 110.9641], [19.6523, 110.9686], [19.6527, 110.971], [19.6517, 110.9755], [19.6513, 110.9781], [19.6518, 110.9804], [19.652, 110.9824], [19.6516, 110.9849], [19.6507, 110.989], [19.651, 110.9913], [19.6539, 110.9994], [19.6533, 110.9997], [19.6518, 110.9997], [19.6519, 111.0009], [19.6495, 111.002], [19.6483, 111.0027], [19.6461, 111.0026], [19.6455, 111.0035], [19.6425, 111.0044], [19.645, 111.0038], [19.646, 111.0026], [19.6482, 111.0028], [19.6493, 111.0022], [19.6516, 111.0012], [19.6519, 110.9998], [19.6521, 110.9995], [19.6538, 110.9994], [19.6527, 110.9959], [19.6508, 110.9904], [19.6509, 110.9884], [19.6521, 110.9831], [19.652, 110.9811], [19.6515, 110.9784], [19.6516, 110.9763], [19.6528, 110.9717], [19.6527, 110.9698], [19.6514, 110.9651], [19.6512, 110.963], [19.6515, 110.961], [19.6517, 110.9587], [19.6531, 110.9561], [19.6545, 110.953], [19.6559, 110.951], [19.6584, 110.9474], [19.6586, 110.9449], [19.6583, 110.9404], [19.6542, 110.9377], [19.6489, 110.9348], [19.6433, 110.9319], [19.6381, 110.9302], [19.6343, 110.9299], [19.6309, 110.93], [19.6268, 110.9297], [19.6218, 110.9281], [19.6183, 110.9262], [19.6139, 110.9245], [19.6088, 110.9237], [19.6067, 110.9233], [19.6048, 110.9226], [19.6029, 110.9217], [19.6022, 110.9213], [19.6011, 110.9206], [19.5995, 110.9193], [19.598, 110.9177], [19.5967, 110.916], [19.596, 110.9148], [19.5953, 110.9134], [19.5945, 110.9114], [19.5874, 110.8844], [19.5842, 110.869], [19.5847, 110.8644], [19.5847, 110.8569], [19.5834, 110.8507], [19.5796, 110.8429], [19.5759, 110.8326], [19.5742, 110.8237], [19.5736, 110.8136], [19.5736, 110.8096], [19.5726, 110.8013], [19.5707, 110.7867], [19.5703, 110.7832], [19.5699, 110.7748], [19.5687, 110.7692], [19.5792, 110.7596], [19.5828, 110.758], [19.5877, 110.7533], [19.589, 110.7528], [19.5957, 110.7549], [19.5974, 110.7551], [19.5987, 110.7549], [19.6034, 110.7533], [19.6047, 110.7532], [19.6103, 110.7534], [19.611, 110.7533], [19.612, 110.7525], [19.613, 110.7511], [19.6133, 110.7501], [19.611, 110.7468], [19.6096, 110.7447], [19.6085, 110.7432], [19.6074, 110.7419], [19.6061, 110.7407], [19.605, 110.74], [19.6009, 110.7418], [19.5949, 110.7445], [19.5832, 110.7483], [19.5761, 110.7503], [19.5639, 110.7519], [19.5566, 110.7517], [19.5516, 110.7506], [19.5419, 110.7479], [19.5299, 110.7469], [19.5224, 110.7455], [19.5082, 110.7405], [19.5024, 110.7377], [19.498, 110.7346], [19.4929, 110.7294], [19.4775, 110.709], [19.4703, 110.7005], [19.4647, 110.6958], [19.4579, 110.6917], [19.4543, 110.6902], [19.4443, 110.686], [19.4373, 110.6814], [19.4334, 110.6779], [19.4258, 110.6718], [19.4163, 110.6673], [19.4017, 110.662], [19.3921, 110.6553], [19.3786, 110.6475], [19.3705, 110.6423], [19.3636, 110.6356], [19.3559, 110.6248], [19.3492, 110.614], [19.3472, 110.6063], [19.3453, 110.5968], [19.3398, 110.585], [19.3316, 110.5727], [19.3214, 110.5621], [19.3102, 110.5548], [19.3004, 110.5486], [19.29, 110.545], [19.2796, 110.5434], [19.2695, 110.5391], [19.2499, 110.5256], [19.2296, 110.5158], [19.2175, 110.5099], [19.2165, 110.5081], [19.2154, 110.5064], [19.2149, 110.5078], [19.2141, 110.5114], [19.216, 110.5214], [19.2162, 110.5241], [19.2118, 110.5265], [19.2077, 110.5279], [19.2047, 110.5318], [19.1988, 110.5394], [19.1974, 110.5401], [19.1899, 110.5426], [19.1847, 110.545], [19.1823, 110.5469], [19.1792, 110.5473], [19.1769, 110.548], [19.1744, 110.5477], [19.173, 110.5503], [19.1712, 110.5521], [19.1661, 110.5546], [19.1629, 110.5542], [19.1624, 110.5552], [19.1604, 110.558], [19.1588, 110.5598], [19.1583, 110.5616], [19.1593, 110.5626], [19.1607, 110.5653], [19.1614, 110.5679], [19.1621, 110.5702], [19.163, 110.572], [19.1625, 110.5753], [19.1616, 110.5757], [19.1611, 110.5765], [19.1591, 110.5772], [19.1587, 110.5759], [19.1589, 110.5755], [19.1588, 110.5754], [19.1587, 110.5747], [19.1581, 110.5737], [19.1562, 110.5734], [19.1523, 110.5719], [19.15, 110.5712], [19.1498, 110.5712], [19.1498, 110.5714], [19.1502, 110.5722], [19.1497, 110.5731], [19.149, 110.5736], [19.1483, 110.5744], [19.14832, 110.5744]], "d2": [[19.1483, 110.5744], [19.1459, 110.5734], [19.1451, 110.5736], [19.1461, 110.5713], [19.1506, 110.5714], [19.1584, 110.574], [19.1585, 110.5756], [19.1596, 110.5795], [19.1651, 110.5828], [19.1976, 110.5917], [19.2162, 110.6064], [19.2358, 110.6103], [19.2416, 110.612], [19.2543, 110.6128], [19.2475, 110.6103], [19.2405, 110.6149], [19.2312, 110.6103], [19.2141, 110.6051], [19.1858, 110.5875], [19.1626, 110.582], [19.1628, 110.574], [19.1609, 110.5667], [19.1583, 110.5603], [19.1626, 110.5546], [19.1449, 110.552], [19.1361, 110.5578], [19.1312, 110.5663], [19.1107, 110.5699], [19.0946, 110.5684], [19.0614, 110.5679], [19.0711, 110.5663], [19.0614, 110.5567], [19.0593, 110.544], [19.0543, 110.535], [19.0494, 110.5205], [19.0386, 110.5174], [19.0228, 110.5212], [19.0133, 110.5109], [19.0039, 110.506], [18.9897, 110.4991], [18.9799, 110.4869], [18.9666, 110.4813], [18.9589, 110.47], [18.9549, 110.4637], [18.944, 110.4563], [18.9222, 110.4469], [18.9112, 110.4386], [18.8969, 110.4289], [18.8832, 110.4143], [18.8724, 110.4045], [18.8533, 110.3957], [18.8345, 110.3932], [18.8242, 110.3845], [18.8093, 110.3747], [18.8002, 110.3582], [18.7923, 110.3498], [18.7776, 110.3396], [18.7661, 110.334], [18.7541, 110.3223], [18.7421, 110.3112], [18.7095, 110.2855], [18.6866, 110.2586], [18.6752, 110.2547], [18.6728, 110.2572], [18.6674, 110.2497], [18.6741, 110.2548], [18.6747, 110.2546], [18.6632, 110.2476], [18.6492, 110.242], [18.6388, 110.2269], [18.6255, 110.1992], [18.6131, 110.1825], [18.6005, 110.1751], [18.5886, 110.1731], [18.5851, 110.1625], [18.5714, 110.1435], [18.5596, 110.1207], [18.5569, 110.1064], [18.5562, 110.0936], [18.5464, 110.0722], [18.5412, 110.053], [18.5358, 110.0376], [18.5208, 110.0217], [18.5215, 110.0116], [18.5212, 110.001], [18.5119, 109.97], [18.4801, 109.9214], [18.4532, 109.8851], [18.4446, 109.8639], [18.4328, 109.8429], [18.4266, 109.8237], [18.416, 109.8007], [18.4067, 109.7636], [18.3908, 109.7354], [18.3729, 109.7144], [18.3244, 109.6797], [18.3233, 109.6649], [18.3256, 109.6303], [18.3234, 109.6215], [18.3177, 109.6205], [18.3096, 109.6087], [18.3021, 109.6017], [18.2958, 109.604], [18.2794, 109.6063], [18.2741, 109.6077], [18.2668, 109.6082], [18.2503, 109.6196], [18.247, 109.6207], [18.2469, 109.625], [18.2414, 109.6364], [18.2346, 109.6405], [18.2328, 109.6393], [18.231, 109.6331], [18.2329, 109.6356], [18.2329, 109.6403], [18.2355, 109.6403], [18.2399, 109.6382], [18.2465, 109.6285], [18.2471, 109.6212], [18.2453, 109.6208], [18.2372, 109.6209], [18.2312, 109.6166], [18.2257, 109.6149], [18.2227, 109.6111], [18.2196, 109.6073], [18.2159, 109.6086], [18.2109, 109.609], [18.2093, 109.6104], [18.2072, 109.6117], [18.2045, 109.6105], [18.2027, 109.61], [18.2008, 109.6097], [18.1981, 109.6073], [18.1961, 109.6034], [18.1954, 109.603], [18.1973, 109.6065], [18.2001, 109.6091], [18.2021, 109.6098], [18.2038, 109.6104], [18.2064, 109.6115], [18.2093, 109.6109], [18.2104, 109.6089], [18.2139, 109.6092], [18.2184, 109.6072], [18.2223, 109.6096], [18.2248, 109.615], [18.2294, 109.6154], [18.2365, 109.6104], [18.2403, 109.6043], [18.2468, 109.5984], [18.2493, 109.5918], [18.2601, 109.585], [18.2691, 109.5809], [18.2713, 109.5742], [18.2653, 109.5667], [18.2485, 109.5609], [18.2412, 109.5511], [18.2371, 109.5449], [18.2342, 109.5367], [18.229, 109.5295], [18.2255, 109.5209], [18.2251, 109.5182], [18.225, 109.5131], [18.2194, 109.5083], [18.2185, 109.5077], [18.2177, 109.5083], [18.2167, 109.5091], [18.2161, 109.51], [18.2162, 109.5098], [18.217, 109.5087], [18.218, 109.5078], [18.2194, 109.5074], [18.2198, 109.5088], [18.2245, 109.5114], [18.2228, 109.5074], [18.2264, 109.5036], [18.2261, 109.5072], [18.2288, 109.5136], [18.2327, 109.5154], [18.2362, 109.5165], [18.2445, 109.5159], [18.2508, 109.5171], [18.2594, 109.5168], [18.2697, 109.5152], [18.2771, 109.5091], [18.2874, 109.4997], [18.2892, 109.4953], [18.2895, 109.4771], [18.2969, 109.4644], [18.2983, 109.4546], [18.3016, 109.4453], [18.3013, 109.4323], [18.3004, 109.4169], [18.2984, 109.3894], [18.297, 109.3748], [18.2905, 109.3704], [18.28951, 109.37262]], "d3": [[18.2895, 109.3726], [18.2967, 109.3738], [18.3096, 109.3656], [18.3125, 109.3714], [18.3207, 109.3856], [18.3203, 109.3979], [18.317, 109.4305], [18.3163, 109.4407], [18.323, 109.4587], [18.3245, 109.4764], [18.324, 109.4901], [18.3249, 109.5105], [18.3161, 109.5235], [18.3165, 109.5427], [18.3211, 109.5577], [18.3193, 109.5714], [18.3208, 109.5909], [18.3255, 109.6109], [18.3224, 109.6222], [18.3285, 109.6382], [18.3295, 109.6521], [18.321, 109.6706], [18.33, 109.6862], [18.3279, 109.6901], [18.3266, 109.6926], [18.3235, 109.7045], [18.3215, 109.7151], [18.3182, 109.7259], [18.3238, 109.7269], [18.3226, 109.7298], [18.3231, 109.7301], [18.3249, 109.7291], [18.3329, 109.7295], [18.3371, 109.731], [18.337, 109.7304], [18.3286, 109.727], [18.3193, 109.7226], [18.3219, 109.7121], [18.3265, 109.6936], [18.3283, 109.69], [18.3325, 109.6868], [18.3244, 109.6797], [18.3233, 109.6649], [18.3256, 109.6303], [18.3225, 109.6217], [18.3259, 109.611], [18.3211, 109.5915], [18.3194, 109.5714], [18.3212, 109.5577], [18.3166, 109.5427], [18.3157, 109.527], [18.3234, 109.5133], [18.3259, 109.4991], [18.3241, 109.4854], [18.3251, 109.4679], [18.3174, 109.4454], [18.3162, 109.4376], [18.317, 109.4176], [18.3216, 109.3903], [18.3138, 109.3737], [18.3132, 109.3641], [18.3104, 109.3653], [18.301, 109.3715], [18.2909, 109.3705], [18.2897, 109.3779], [18.293, 109.3717], [18.2972, 109.3797], [18.2984, 109.3906], [18.3004, 109.4081], [18.3002, 109.4238], [18.3022, 109.4381], [18.3009, 109.4487], [18.2979, 109.4561], [18.2966, 109.4647], [18.2893, 109.4819], [18.2892, 109.4918], [18.288, 109.4989], [18.291, 109.5041], [18.29155, 109.51293]], "d4": [[18.2916, 109.5129], [18.2997, 109.5273], [18.3137, 109.5268], [18.3149, 109.5283], [18.3163, 109.5394], [18.3209, 109.5563], [18.3194, 109.5697], [18.3206, 109.5895], [18.3257, 109.6089], [18.3224, 109.6213], [18.3267, 109.6329], [18.3301, 109.651], [18.321, 109.6694], [18.3291, 109.685], [18.3613, 109.7079], [18.3814, 109.724], [18.3888, 109.7329], [18.4006, 109.7504], [18.4128, 109.7796], [18.4191, 109.8077], [18.4281, 109.8293], [18.4357, 109.8476], [18.4454, 109.8668], [18.4531, 109.8851], [18.4748, 109.9125], [18.503, 109.9512], [18.5194, 109.9939], [18.5218, 110.0081], [18.52, 110.0195], [18.5251, 110.0266], [18.5311, 110.0348], [18.5261, 110.0388], [18.5138, 110.0367], [18.5069, 110.0401], [18.4975, 110.0489], [18.4935, 110.0489], [18.4902, 110.0531], [18.4871, 110.0566], [18.481, 110.06], [18.4787, 110.0594], [18.4759, 110.0575], [18.4759, 110.0575], [18.4787, 110.0594], [18.481, 110.06], [18.4871, 110.0566], [18.4902, 110.0531], [18.4935, 110.0489], [18.4975, 110.0489], [18.5069, 110.0401], [18.5165, 110.0387], [18.5273, 110.0386], [18.5323, 110.0354], [18.5381, 110.0413], [18.5431, 110.0625], [18.5534, 110.0873], [18.557, 110.098], [18.5569, 110.1128], [18.5653, 110.132], [18.5843, 110.16], [18.5876, 110.172], [18.5978, 110.1761], [18.6161, 110.1852], [18.635, 110.2213], [18.6488, 110.2418], [18.6606, 110.2468], [18.6718, 110.2531], [18.687, 110.2589], [18.709, 110.285], [18.7409, 110.3104], [18.7553, 110.3237], [18.766, 110.3341], [18.7808, 110.341], [18.7943, 110.3518], [18.7963, 110.3606], [18.7961, 110.372], [18.7999, 110.3856], [18.7933, 110.391], [18.792, 110.394], [18.7961, 110.3895], [18.8006, 110.3855], [18.8052, 110.3864], [18.8118, 110.3883], [18.8245, 110.3894], [18.8275, 110.3879], [18.8351, 110.3935], [18.8518, 110.3956], [18.8652, 110.4017], [18.8779, 110.4084], [18.8883, 110.42], [18.903, 110.4356], [18.9169, 110.4429], [18.9304, 110.4495], [18.9503, 110.4615], [18.9654, 110.4753], [18.9872, 110.4895], [19.0124, 110.4963], [19.039, 110.4883], [19.0614, 110.4941], [19.0795, 110.4889], [19.1048, 110.4799], [19.1246, 110.4753], [19.1475, 110.4645], [19.1709, 110.4512], [19.2082, 110.4314], [19.2105, 110.4355], [19.2185, 110.4369], [19.2309, 110.4328], [19.2384, 110.4346], [19.2394, 110.4603], [19.2455, 110.4632], [19.2467, 110.4691], [19.2543, 110.4694], [19.2581, 110.4701], [19.2705, 110.4712], [19.284, 110.4669], [19.3013, 110.4603], [19.3139, 110.4578], [19.3273, 110.4541], [19.3347, 110.4533], [19.3401, 110.4511], [19.3496, 110.4576], [19.3592, 110.4625], [19.3653, 110.4669], [19.3724, 110.4659], [19.3808, 110.4682], [19.3884, 110.4673], [19.4003, 110.4645], [19.4132, 110.4577], [19.4262, 110.4499], [19.4386, 110.4458], [19.4549, 110.4419], [19.4732, 110.4351], [19.4841, 110.4343], [19.4907, 110.426], [19.5012, 110.4195], [19.5136, 110.4089], [19.5266, 110.4006], [19.5377, 110.3979], [19.5455, 110.3949], [19.5571, 110.3944], [19.567, 110.3935], [19.6068, 110.3762], [19.6342, 110.3677], [19.6769, 110.3596], [19.6911, 110.3589], [19.7205, 110.3612], [19.7386, 110.3644], [19.7664, 110.3612], [19.7873, 110.3588], [19.8164, 110.3569], [19.8399, 110.3545], [19.8673, 110.3523], [19.9059, 110.3535], [19.9326, 110.3576], [19.9483, 110.359], [19.9722, 110.3672], [19.9842, 110.3674], [19.9961, 110.3667], [20.0013, 110.3625], [20.0055, 110.3554], [20.0085, 110.3538], [20.0032, 110.3391], [20.0102, 110.3351], [20.0184, 110.3315], [20.0264, 110.3275], [20.0358, 110.3203], [20.0375, 110.3192], [20.0377, 110.3184], [20.0361, 110.317], [20.0302, 110.3076], [20.0299, 110.3052], [20.030903, 110.304057]]};
+ var COLORS={"1": "#087DA7", "2": "#3E97B8", "3": "#E57554", "4": "#637789"};
+</script>
+<script>
+ var map = L.map('map', {scrollWheelZoom:false, minZoom:7, maxZoom:11});
+ var BLANK_TILE="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+ var OfflineLayer = L.GridLayer.extend({
+   options:{maxZoom:11, maxNativeZoom:10, noWrap:true},
+   createTile:function(coords){
+     var img = L.DomUtil.create('img','leaflet-tile');
+     img.style.width = img.style.height = '256px';
+     var key = coords.z + '_' + coords.x + '_' + coords.y;
+     if(coords.z > 10){
+       var s = Math.pow(2, coords.z - 10);
+       key = '10_' + Math.floor(coords.x/s) + '_' + Math.floor(coords.y/s);
+     }
+     img.src = (typeof TILE_B64 !== 'undefined' && TILE_B64[key]) || BLANK_TILE;
+     return img;
+   }
+ });
+ var SOURCES = {
+   offline:{label:'离线地图', fn:function(){ return new OfflineLayer(); }},
+   gaode:{label:'高德', url:'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={x}&y={y}&z={z}', opts:{maxZoom:18, subdomains:['1','2','3','4'], attribution:'&copy; 高德地图'}},
+   esri:{label:'Esri 卫星', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', opts:{maxZoom:19, attribution:'Esri'}}
+ };
+ var ORDER = ['offline','gaode','esri'];
+ var curKey = 'offline', errCount = 0, autoTried = false;
+ function makeLayer(key){ if(SOURCES[key].fn) return SOURCES[key].fn(); return L.tileLayer(SOURCES[key].url, SOURCES[key].opts); }
+ function switchTile(manual){
+   var idx = ORDER.indexOf(curKey);
+   var next = ORDER[(idx + 1) % ORDER.length];
+   if(map.hasLayer(tiles)) map.removeLayer(tiles);
+   tiles = makeLayer(next).addTo(map);
+   curKey = next;
+   if(manual) autoTried = false;
+ }
+ var tiles = makeLayer('offline').addTo(map);
+ tiles.on('tileerror', function(){
+   errCount++;
+   if(!autoTried && errCount >= 8){ autoTried = true; switchTile(false); }
+ });
+ var tbtn = L.control({position:'topright'});
+ tbtn.onAdd = function(){
+   var el = L.DomUtil.create('div','');
+   el.style.cssText = 'background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:6px 10px;font-size:12px;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35);color:#263238;';
+   el.innerHTML = '底图';
+   el.title = '切换底图源：离线地图 / 高德 / Esri';
+   el.onclick = function(){ switchTile(true); };
+   return el;
+ };
+ tbtn.addTo(map);
+ /* 路线 */
+ Object.keys(LEGS).forEach(function(k){
+   var day = {'d1':1,'d2':2,'d3':3,'d4':4}[k];
+   L.polyline(LEGS[k], {color:COLORS[day], weight:3.4, opacity:.85}).addTo(map);
+ });
+ /* 点位 */
+ SPOTS.forEach(function(s){
+   var color = COLORS[s.day];
+   var ic = L.divIcon({className:'', html:'<div style="width:22px;height:22px;border-radius:50%;background:'+color+';color:#fff;font-size:11px;font-weight:700;line-height:22px;text-align:center;border:2.5px solid #fff;box-shadow:0 0 0 1px '+color+',0 1px 4px rgba(0,0,0,.3)">'+s.n+'</div>', iconSize:[22,22], iconAnchor:[11,11]});
+   L.marker(s.c, {icon:ic}).addTo(map)
+     .bindPopup('<b>'+s.name+'</b><br><span style="color:#637789;font-size:12px">'+s.t+'</span><br>'+s.d);
+ });
+ var legend = L.control({position:'bottomleft'});
+ legend.onAdd = function(){
+   var div = L.DomUtil.create('div','map-legend');
+   div.innerHTML = '<span class="dot" style="background:'+COLORS[1]+'"></span>D1 海口→博鳌<br>'
+     + '<span class="dot" style="background:'+COLORS[2]+'"></span>D2 博鳌→三亚<br>'
+     + '<span class="dot" style="background:'+COLORS[3]+'"></span>D3 蜈支洲／南山<br>'
+     + '<span class="dot" style="background:'+COLORS[4]+'"></span>D4 回海口';
+   return div;
+ };
+ legend.addTo(map);
+ function setDefaultView(){
+   if(map._size && (map._size.x < 60 || map._size.y < 60)) map.invalidateSize();
+   var w = map.getSize().x || 900;
+   var z = w >= 900 ? 7.6 : 7.2;
+   map.setView([19.15, 110.35], z);
+ }
+ setDefaultView(); setTimeout(setDefaultView, 300); setTimeout(setDefaultView, 1200);
+
+ /* ---- 一键导航 ---- */
+ var nm=document.getElementById('navmodal'), curNav='';
+ document.querySelectorAll('.navbtn').forEach(function(b){
+   b.onclick=function(){ curNav=b.dataset.nav; document.getElementById('navtitle').textContent='导航到 · '+curNav; nm.style.display='flex'; };
+ });
+ document.getElementById('navclose').onclick=function(e){ e.preventDefault(); nm.style.display='none'; };
+ nm.onclick=function(e){ if(e.target===nm) nm.style.display='none'; };
+ var enc=encodeURIComponent;
+ document.getElementById('nav-gaode').onclick=function(e){ e.preventDefault(); window.open('https://uri.amap.com/search?keyword='+enc(curNav)); nm.style.display='none'; };
+ document.getElementById('nav-baidu').onclick=function(e){ e.preventDefault(); window.open('https://map.baidu.com/search/'+enc(curNav)); nm.style.display='none'; };
+ document.getElementById('nav-apple').onclick=function(e){ e.preventDefault(); window.open('http://maps.apple.com/?q='+enc(curNav)); nm.style.display='none'; };
+ document.getElementById('nav-tencent').onclick=function(e){ e.preventDefault(); window.open('https://apis.map.qq.com/uri/v1/search?keyword='+enc(curNav)); nm.style.display='none'; };
+
+ /* ---- 携带清单勾选记忆 ---- */
+ (function(){
+   var KEY='hn_pack_check';
+   var boxes=document.querySelectorAll('.packbox');
+   if(!boxes.length) return;
+   var saved=null;
+   try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+   boxes.forEach(function(b,i){
+     b.checked = !!(saved && saved[i]);
+     if(b.closest('tr')) b.closest('tr').classList.toggle('packed', b.checked);
+     b.addEventListener('change', function(){
+       var arr=[]; boxes.forEach(function(x){ arr.push(x.checked); });
+       try{ localStorage.setItem(KEY, JSON.stringify(arr)); }catch(e){}
+       if(b.closest('tr')) b.closest('tr').classList.toggle('packed', b.checked);
+     });
+   });
+ })();
+</script>
+<script>
+function tlAll(open){document.querySelectorAll('details.daytl').forEach(function(d){d.open=open;});}
+function openHashDay(){var h=location.hash;if(!h)return;var el=document.querySelector(h);if(el&&el.tagName==='DETAILS')el.open=true;}
+window.addEventListener('hashchange',openHashDay);document.addEventListener('DOMContentLoaded',openHashDay);
+</script>
+</body>
+</html>
